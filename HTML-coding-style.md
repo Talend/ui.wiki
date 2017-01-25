@@ -2,7 +2,7 @@
 
 ## Buttons
 
-Avoid using `input["button"]`, `input["submit"]` and `role="button"` if it's not needed.
+Avoid using `input["button"]`, `input["submit"]` and `role="button"` if it's not needed. Prefer `<button>`.
 
 Avoid using `onClick` handler on others elements than clickable ones.
 

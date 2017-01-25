@@ -12,9 +12,11 @@ Avoid using `input["button"]`, `input["submit"]` and `role="button"` if it's not
 
 Avoid using `onClick` handler on others elements than clickable ones.
 
+If you force the cursor with style="cursor: pointer" or if you get eslint-plugin-jsx-a11y warnings, you probably do something wrong!
+
 > https://github.com/evcohen/eslint-plugin-jsx-a11y/blob/master/docs/rules/no-static-element-interactions.md
 
-## Key Values
+## Key-values
 
 You should use Definition List to display keys and their values.
 
@@ -27,5 +29,10 @@ You should use Definition List to display keys and their values.
   <dd>Name 2</dd>
 </dl>
 ```
+## Inline input
 
-## 
+Inline editing should not be without `<form>`.
+
+Do you imagine `<td>` without `<table>`?
+
+Don't miss `<label>`, `aria-label=""` or `aria-labelledBy=""` for inline inputs.

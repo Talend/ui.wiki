@@ -20,6 +20,8 @@ If you force the cursor with style="cursor: pointer" or if you get eslint-plugin
 
 You should use Definition List to display keys and their values.
 
+> https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dl
+
 ```html
 <dl>
   <dt>Filename</dt>

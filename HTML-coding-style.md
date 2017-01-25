@@ -31,10 +31,8 @@ You should use Definition List to display keys and their values.
 ```
 ## Inline input
 
-Inline editing should not be without `<form>`.
+Inline editing should be within `<form>`.
 
 > https://developer.mozilla.org/en-US/docs/Web/HTML/Element/input
-
-Do you imagine `<td>` without `<table>`?
 
 Don't miss `<label>`, `aria-label=""` or `aria-labelledBy=""` for inline inputs.

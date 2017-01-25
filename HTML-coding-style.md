@@ -1,5 +1,11 @@
 # HTML coding style
 
+## HTML at first
+
+UX/UI mockups must not lead the markup.
+
+HTML should be done at first.
+
 ## Buttons
 
 Avoid using `input["button"]`, `input["submit"]` and `role="button"` if it's not needed. Prefer `<button>`.
@@ -21,3 +27,5 @@ You should use Definition List to display keys and their values.
   <dd>Name 2</dd>
 </dl>
 ```
+
+## 

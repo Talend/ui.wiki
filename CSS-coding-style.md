@@ -20,7 +20,7 @@ button:after {
 ```
 
 In addition, it could be to use to render a table row clickable.
-Let's imagine a `<table>`, with button in its first cell of each row.
+Let's imagine a `<table>`, with `<button>` in its first cell of each row.
 
 ```css
 table {

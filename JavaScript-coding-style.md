@@ -1,4 +1,4 @@
-# Javascript coding style
+# JavaScript coding style
 
 There are two way to check your coding style and have your contribution merged.
 1st ESLINT your code change shouldn't add any new warning/error when run

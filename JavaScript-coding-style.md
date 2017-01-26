@@ -1,17 +1,31 @@
 # JavaScript coding style
 
 There are two way to check your coding style and have your contribution merged.
-1st ESLINT your code change shouldn't add any new warning/error when run
-2nd peers reviews
+* ESLINT your code change shouldn't add any new warning/error
+* Peers reviews
 
 ## Function declaration
 
-### Avoid inner function creation
-When the content of the function is complex, they are hidden and can't be extracted to be tested.
+### Inner function
+**Rule**
+Avoid inner function creation, i.e. a function inside another function and having it called. Try to have your function created as close as possible as the Global Execution Context. 
 
-### Avoid lambda
-When the content of the lambda is complex, because if an error happen inside the function name will not appear on the error stacktrace.
-### KO
+**Why**
+* Performance (https://jsfiddle.net/cateland/vdekrwrL/)
+* For complex functions, they are hidden and can't be extracted to be tested.
+
+### Lambda
+
+**Rule**
+Avoid lambda when
+* it is complex
+* it is affected to a variable and used in several places
+
+**Why**
+* It doesn't increase readability
+* If an error happen inside the function name will not appear on the error stacktrace.
+
+KO
 
 ```javascript
 const total = (x, y) => {
@@ -19,7 +33,7 @@ const total = (x, y) => {
 };
 ```
 
-### OK
+OK
 
 ```javascript
 function sum(x, y) {
@@ -31,15 +45,36 @@ function sum(x, y) {
 numbers.map((x) => x * 2);
 ```
 
-### Avoid inner function creation
-Avoid inner function creation inside another function and having it called, try to have your function created as close as possible as the Global Execution Context its really faster. (https://jsfiddle.net/cateland/vdekrwrL/)
+### Pure function
 
-### write pure function
-Avoid as much as possible unpure function, its harder to test, and less predictible in its computation result.
+**Rule**
+Avoid as much as possible non-pure function.
+
+**Why**
+It's harder to test, and less predictable in it's computation result.
 
 ## Object creation
-For most object creation try avoiding the use of a constructor, object literral are a lot faster.
-(https://jsfiddle.net/cateland/mdp7krLz/8/)
 
-## ternary operation
-Avoid using ternary expression if it need to fit on more than one line. Its about code readability.
+**Rule**
+For most object creation try avoiding the use of a constructor. Use object literal instead.
+
+**Why**
+Performance (https://jsfiddle.net/cateland/mdp7krLz/8/)
+
+## Ternary operation
+
+**Rule**
+Avoid using ternary expression if it need to fit on more than one line
+
+**Why**
+Ternary is less human readable than if statement. When too long, it becomes really hard to read.
+
+KO
+```javascript
+const reduction = isInDatabase() || isCustomerBirthday() && hasMoreThan18() ? getAdultReduction() * 5 : getBaseReduction();
+```
+
+OK
+```javascript
+const reduction = isNewCustomer() ? 10 : 0;
+```

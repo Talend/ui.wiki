@@ -2,11 +2,12 @@
 
 ## HTML at first
 
-Keep in minds to design your HTML at first according to HTML5 semantics.
-UX/UI mockups must not lead the markup.
-Please, choose wisely your elements.
-
+Keep in minds to design your HTML at first according to HTML5 semantics.  
 > https://developer.mozilla.org/en-US/docs/Web/HTML/Element
+
+UX/UI mockups must not lead the markup.  
+Please, choose wisely your elements.
+> http://html5doctor.com/downloads/h5d-sectioning-flowchart.pdf
 
 ## Buttons
 

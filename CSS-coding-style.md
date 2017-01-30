@@ -10,12 +10,12 @@ button {
 }
 
 button:after {
-  content:'';
   position: absolute;
   top: 0;
   right: 0;
   bottom: 0;
   left: 0;
+  content: '';
 }
 ```
 
@@ -25,9 +25,11 @@ Let's imagine a `<table>`, with `<button>` in its first cell of each row.
 ```css
 table {
   overflow: hidden;
+
   tr:hover {
     td:first-child {
       position: relative;
+
       button:before {
         position: absolute;
         top: 0;
@@ -47,9 +49,11 @@ Ok but let's imagine we have others buttons in others cells
 ```css
 table {
   overflow: hidden;
+
   tr:hover {
     td:first-child {
       position: relative;
+
       button:before {
         position: absolute;
         top: 0;
@@ -61,6 +65,7 @@ table {
       }
     }
   }
+
   td.actions {
     button {
       position: relative;

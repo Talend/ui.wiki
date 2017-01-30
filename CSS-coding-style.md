@@ -61,7 +61,7 @@ table {
       }
     }
   }
-  td:last-child {
+  td.actions {
     button {
       position: relative;
       z-index: 1;

@@ -24,7 +24,7 @@ lerna exec --scope=components yarn run COMMAND
 
 ## containers
 
-First we need to remove every node_modules except the containers one or you will it this issue:
+First we need to remove every node_modules except the containers one or you will have this issue:
 
 > Uncaught Error: Invariant Violation: addComponentAsRefTo(...): Only a ReactOwner can have refs.
 

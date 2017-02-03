@@ -5,7 +5,7 @@ First please take the time to read the doc of [lerna](https://lernajs.io)
 ## How to install
 
 ```shell
-lerna bootstrap
+yarn
 ```
 
 ## How to execute an npm run command in a package
@@ -32,3 +32,6 @@ First we need to remove every node_modules except the containers one or you will
 lerna exec --ignore=react-talend-containers -- rm -rf node_modules
 lerna exec --scope=react-talend-containers -- yarn start
 ```
+
+But doing this mean re-install then the other modules ...
+This PR address the current problem  https://github.com/Talend/ui/pull/110

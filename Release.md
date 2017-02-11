@@ -1,6 +1,6 @@
 # Who can do a release:
 
-You can check throw NPM: 
+You must have the access right on NPM and be github administrator
 
 * jmfrancois
 * jsomsanith
@@ -9,7 +9,10 @@ You can check throw NPM:
 
 ## unsure install is well
 
-TODO
+* git pull origin master
+* lerna clean
+* yarn
+* yarn test
 
 ## publish to npm
 
@@ -19,4 +22,9 @@ lerna publish --force-publish=*
 
 ## publish to surge
 
-TODO
+* you must execute all the steps in the script .travis/after_success_static.sh
+* execute surge to publish .static folder
+
+We keep the proposed by surge and then we put it on the tag on github:
+
+https://github.com/Talend/ui/releases

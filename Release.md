@@ -2,8 +2,8 @@
 
 You can check throw NPM: 
 
-* @jmfrancois
-* @jsomsanith
+* +jmfrancois
+* +jsomsanith
 
 # How to
 

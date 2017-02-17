@@ -7,25 +7,32 @@ You must have the access right on NPM and be github administrator
 
 # How to
 
-## unsure install is well
+## Ensure the repo's state is correct
 
 * git pull origin master
 * lerna clean
 * yarn
 * yarn test
 
-## publish to npm
+## Publish to npm
 
 ```
 lerna publish --force-publish=*
 ```
 
-## publish to surge
+Lerna will 
+* modify the package.json files' versions
+* commit the version change
+* tag the git repo
+* publish on npm
+* push the commits
+
+## Publish showcase to surge
 
 * you must execute all the steps in the script .travis/after_success_static.sh
 * execute surge to publish .static folder
 
-So this can be done that way (in the root of the respository)
+So this can be done that way (in the root of the repository)
 
 ```shell
 export TRAVIS_BRANCH='master'

@@ -5,6 +5,9 @@ You must have the access right on NPM and be github administrator
 * jmfrancois
 * jsomsanith
 
+# Warning
+Before you start, this tutorial is not compatible with Windows. Make sure to execute it on another OS.
+
 # How to
 
 ## Ensure the repo's state is correct

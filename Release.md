@@ -39,7 +39,7 @@ yarn run publish-storybook
 This will
 * execute all the steps in the script .travis/after_success_static.sh to create the full storybook static website
 * publish the storybook on surge. For this step, some extra information will be requested.
-
+![Surge command](./images/release-surge.png)
 Keep the generated name for the release page.
 
 Then update the release page (https://github.com/Talend/ui/releases) :

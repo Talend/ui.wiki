@@ -20,7 +20,7 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 ## Publish to npm
 
 ```
-lerna publish --force-publish=*
+yarn run publish
 ```
 
 Lerna will 
@@ -32,19 +32,17 @@ Lerna will
 
 ## Publish showcase to surge
 
-* you must execute all the steps in the script .travis/after_success_static.sh
-* execute surge to publish .static folder
-
-So this can be done that way (in the root of the repository)
-
-```shell
-export TRAVIS_BRANCH='master'
-export TRAVIS_BUILD_DIR=`pwd`
-./.travis/after_success_static.sh
-cd .static
-surge
+```
+yarn run publish-storybook
 ```
 
-We keep the proposed by surge and then we put it on the tag on github:
+This will
+* execute all the steps in the script .travis/after_success_static.sh to create the full storybook static website
+* publish the storybook on surge. For this step, some extra information will be requested.
 
-https://github.com/Talend/ui/releases
+Keep the generated name for the release page.
+
+Then update the release page (https://github.com/Talend/ui/releases) :
+* update the release name with the Surge generated name
+* add the link to the surge url
+* add the changelog from last release to this release : `yarn run changelog`

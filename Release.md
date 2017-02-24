@@ -23,6 +23,8 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 npm run publish
 ```
 
+Running this with `npm` and not `yarn` is important, this will ensure your configured npm user will be used for the publish.
+
 Lerna will 
 * modify the package.json files' versions
 * commit the version change

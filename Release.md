@@ -20,7 +20,7 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 ## Publish to npm
 
 ```
-yarn run publish
+npm run publish
 ```
 
 Lerna will 

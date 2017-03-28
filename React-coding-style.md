@@ -19,6 +19,15 @@ Ex : render badges in the list.
 This should be done by passing a renderer in props. The renderer should developped into the repo and attached to the main component.
 Ex : List with List.BadgeRenderer
 
+```javascript
+<MainComponent
+    items={[
+        { name: 'toto' }, // default renderer
+        { name: 'tata', renderer: MainComponent.MyCustomRenderer }, // custom renderer
+    ]}
+/>
+```
+
 **Why**
 Supporting all cases in the List implementation will cause the component to be quite heavy and it becomes very hard to maintain.
 Separation of concern is the key, a renderer will be responsible to this specific part, making the core component implementation lighter.

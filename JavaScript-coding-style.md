@@ -14,7 +14,7 @@ Avoid inner function creation, i.e. a function inside another function and havin
 * Performance (https://jsfiddle.net/cateland/vdekrwrL/)
 * For complex functions, they are hidden and can't be extracted to be tested.
 
-### Lambda
+### Lambda aka Arrow function
 
 **Rule**
 Avoid lambda when

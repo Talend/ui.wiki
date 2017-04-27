@@ -8,6 +8,7 @@ Components
 2. A snapshot tests should never have more than 20 lines of HTML. (prefer shallow rendering instead of mount or react-renderer)
 
 3. Expose *renderers* props to let the user customize sub components
+Note: this is a new rule, at the moment only the ActionBar implement it #414
 
 Containers
 ===

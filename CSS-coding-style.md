@@ -1,5 +1,27 @@
 # CSS coding style
 
+## Variable names
+
+Scss variables should follow this convention :
+
+```
+${package-prefix}-{component-name}-{variable-name}
+```
+*package-prefix* the prefix that is common for all the package. It is composed of 2 letters to identify the package.
+
+| Prefix | Package |
+|---|---|
+| tc | Talend Components |
+| ti | Talend Icons |
+| tf | Talend Forms |
+
+*component name* the targeted component
+
+*variable-name* the specific name
+
+don't use camel case or underscore in variable naming.
+
+
 ## Increase click area
 
 Good practice could be to increase click area.

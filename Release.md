@@ -14,9 +14,8 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 ## Ensure the repo's state is correct
 
 * git pull origin master
-* lerna clean
 * yarn
-* yarn test
+* yarn test:cov
 
 ## Publish to npm
 

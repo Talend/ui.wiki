@@ -11,7 +11,7 @@
 
 Create a pull request from your branch to master.
 
-//INSERT image here
+![PR template](./images/PR-template.png)
 
 | Paragraph | Description |
 |---|---|
@@ -62,6 +62,11 @@ A static website is published on `<PR_id>.talend.surge.sh`. The link is pushed a
 It contents : 
 * Components/Containers/Forms storybooks and Theme showroom
 * Code coverage of each package
+
+![Home](./images/static-site.png)
+![Storybook](./images/storybook.png)
+![Code coverage](./images/code-coverage.png)
+
 
 ## 3. Reviews
 

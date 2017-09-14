@@ -23,7 +23,7 @@ Create a pull request from your branch to master.
 
 ## 2. CI
 
-The CI is run on each PR, performing some cool operations : 
+The CI is run on each PR, using travisCI. It performs some cool operations : 
 
 ### Compilation and test run
 

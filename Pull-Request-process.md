@@ -2,10 +2,10 @@
 
 ## TD;LR
 
-1. Create your pull request, fill the template, do and check as many checkbox as required
-2. CI : compile, test, lint (pushed to PR), theme screenshots (pushed to PR), publish static site containing Storybooks and code coverage
-3. Reviews by at least 2 other contributors
-4. Merge to master and remove branch
+1. [Create a pull request](https://github.com/Talend/ui/wiki/Pull-Request-process#1-create-your-pull-request), fill the template, do and check as many checkbox as required
+2. [CI](https://github.com/Talend/ui/wiki/Pull-Request-process#2-ci) : compile, test, lint (pushed to PR), theme screenshots (pushed to PR), publish static site containing Storybooks and code coverage
+3. [Reviews](https://github.com/Talend/ui/wiki/Pull-Request-process#3-reviews) by at least 2 other contributors
+4. [Merge](https://github.com/Talend/ui/wiki/Pull-Request-process#4-merge) to master and remove branch
 
 ## 1. Create your pull request
 

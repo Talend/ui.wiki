@@ -70,7 +70,9 @@ It contents :
 
 ## 3. Reviews
 
-2 reviews are required, if possible at least 1 from someone not from your team.
+2 approvals are required, if possible at least 1 from someone not from your team.
+
+To perform a review, use github review feature.
 
 ## 4. Merge
 

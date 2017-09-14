@@ -14,9 +14,11 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 
 ## Ensure the repo's state is correct
 
-* git pull origin master
-* yarn
-* yarn test:cov
+```
+> git pull origin master
+> yarn
+> yarn test:cov
+```
 
 ## Publish to npm
 

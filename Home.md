@@ -3,7 +3,8 @@ Welcome to the Talend UI wiki!
 ## Getting started
 
 1. [Start with the monorepo](https://github.com/Talend/ui/wiki/How-to-(monorepo))
-2. [Release a new version](https://github.com/Talend/ui/wiki/Release)
+2. [Pull Request and CI](https://github.com/Talend/ui/wiki/Pull-Request-process)
+3. [Release a new version](https://github.com/Talend/ui/wiki/Release)
 
 ## Coding style
 

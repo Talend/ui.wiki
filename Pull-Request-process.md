@@ -50,6 +50,8 @@ yarn run lint:style
 
 To ensure non visual regression, screenshots are taken on the theme (/package/theme/) showroom. They are pushed in your PR, so the github diff will show the differences. A visual regression can cause a reviewer to block your PR.
 
+![Image compare](./images/image-compare.png)
+
 You can serve this showroom on your machine. From /package/theme
 ```
 yarn start

@@ -20,6 +20,12 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 > yarn test:cov
 ```
 
+## Update component-objects version
+
+1. Edit the component-objects pom
+2. Bump the version to the targeted release version
+3. Commit the change. It will be pushed by the lerna release and taken into account by the jenkins job.
+
 ## Publish to npm
 
 ```
@@ -51,3 +57,10 @@ Then update the release page (https://github.com/Talend/ui/releases) :
 * update the release name with the Surge generated name
 * add the link to the surge url
 * add the changelog from last release to this release : `yarn run changelog`
+
+## Publish component-objects
+
+It is important to trigger that just after the npm packages release.
+
+1. Go to https://ci-common.datapwn.com/job/talend-ui_talend_ui_component_objects_master/
+2. Launch the job, that will build and publish the component-objects from master.

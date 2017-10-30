@@ -58,7 +58,7 @@ Then update the release page (https://github.com/Talend/ui/releases) :
 * add the link to the surge url
 * add the changelog from last release to this release : `yarn run changelog`
 
-## Publish component-objects
+## Publish nexus artifacts
 
 It is important to trigger that just after the npm packages release.
 

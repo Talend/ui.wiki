@@ -62,6 +62,6 @@ Then update the release page (https://github.com/Talend/ui/releases) :
 
 It is important to trigger that just after the npm packages release.
 
-1. Go to https://ci-common.datapwn.com/job/
+1. Go to https://ci-common.datapwn.com/
 2. talend-ui_talend_ui_component_objects_master/ : Launch the job, that will build and publish the component-objects from master.
 3. https://ci-common.datapwn.com/job/talend-ui_talend_ui_icons_master/ : Launch the job, that will build and publish the icons from master.

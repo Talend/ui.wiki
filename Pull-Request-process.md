@@ -34,6 +34,11 @@ From the root of the project
 yarn && yarn test
 ```
 
+### Prettier
+
+To limit the es linter errors, we run prettier on the changed files.
+Those changes will be pushed on PR the branch with the message `test(ci): prettier`.
+
 ### Linter
 
 The sasslint and eslint linters results will be pushed in your PR (`/packages/<package-name>/output/`). The PR diff will then highlight the lint errors you introduced or fixed. New errors must be fixed, and may cause reviewers to block the merge.

@@ -24,14 +24,12 @@ NavItem === BootstrapNavItem; // false
 NavItem === wrap(BootstrapNavItem, 'NavItem'); // true
 ```
 
-
 ## v0.161.0
 * component: Action
 * PR: [fix(Action): use the new Inject API](https://github.com/Talend/ui/pull/1093)
 * Changes:
-
 | Before | After |
-| --- | --- |
+|---|---|
 | props.renderers | props.getComponent |
 | props.name | no more resolve use actionId or componentId with "props" settings |
 | props.available as string | not supported anymore use props.availableExpression |
@@ -128,8 +126,8 @@ function onLeave(router, dispatch) { }
 
 | name | new location |
 |---|---|
-| getCollectionFromPath | selectors.collections.find
-| findCollectionPathListItem | selectors.collections.findListItem
+| getCollectionFromPath | selectors.collections.find
+| findCollectionPathListItem | selectors.collections.findListItem
 
 * cmf: putActionCreator
 * PR: https://github.com/Talend/ui/pull/1055

@@ -2,12 +2,36 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
+## v0.162.0
+
+You may have issue in your tests with bootstrap component.
+Before: 
+
+```javascript
+import { NavItem } from '@talend/react-components';
+import { NavItem as BootstrapNavItem } from '@talend/react-components';
+NavItem === BootstrapNavItem; // true
+```
+
+After
+
+```javascript
+import { NavItem } from '@talend/react-components';
+import { NavItem as BootstrapNavItem } from '@talend/react-components';
+import wrap from '@talend/react-components/lib/wrap'
+;
+NavItem === BootstrapNavItem; // false
+NavItem === wrap(BootstrapNavItem, 'NavItem'); // true
+```
+
+
 ## v0.161.0
 * component: Action
 * PR: [fix(Action): use the new Inject API](https://github.com/Talend/ui/pull/1093)
 * Changes:
+
 | Before | After |
-|---|---|
+| --- | --- |
 | props.renderers | props.getComponent |
 | props.name | no more resolve use actionId or componentId with "props" settings |
 | props.available as string | not supported anymore use props.availableExpression |

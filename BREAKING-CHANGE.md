@@ -28,6 +28,7 @@ NavItem === wrap(BootstrapNavItem, 'NavItem'); // true
 * component: Action
 * PR: [fix(Action): use the new Inject API](https://github.com/Talend/ui/pull/1093)
 * Changes:
+
 | Before | After |
 |---|---|
 | props.renderers | props.getComponent |

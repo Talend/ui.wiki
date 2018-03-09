@@ -2,6 +2,12 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
+## v0.165.0
+
+(#1156) have change the modal CSS to align it to guideline. If you have custom CSS or if you import some of the file directly it can be broken:
+`@talend/react-components/src/ConfirmDialog/ConfirmDialog.scss` has been deleted
+
+
 ## v0.162.0
 
 You may have issue in your tests with bootstrap component.

@@ -7,6 +7,13 @@ This document aims to ease the WIP migration from a version to another by provid
 (#1156) have change the modal CSS to align it to guideline. If you have custom CSS or if you import some of the file directly it can be broken:
 `@talend/react-components/src/ConfirmDialog/ConfirmDialog.scss` has been deleted
 
+## v0.164.0
+* component: HeaderBar
+* PR: [feat(components/HeaderBar): app switcher in brand section](https://github.com/Talend/ui/pull/1108)
+* Changes:
+
+App switcher is now in Brand section. If you have an app switcher (`props.product`), avoid passing `props.brand.onClick`. In that case you'll have the onClick execution everytime you open the app switcher.
+
 
 ## v0.162.0
 

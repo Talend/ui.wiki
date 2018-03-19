@@ -2,6 +2,35 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
+## next
+* component: Dialog
+* PR: [fix(components/Dialog): spread props](https://github.com/Talend/ui/pull/1159)
+* Changes:
+
+Before
+```javascript
+	const bsDialogProps = {
+		dialogClassName: 'tmc-conductor-dialog',
+		keyboard: true,
+		onHide: dispatchProps.cancelItemsRemove,
+	};
+        return <Dialog bsDialogProps={bsDialogProps}/>
+```
+
+after
+
+```javascript
+	const bsDialogProps = {
+		dialogClassName: 'tmc-conductor-dialog',
+		keyboard: true,
+		onHide: dispatchProps.cancelItemsRemove,
+	};
+        return <Dialog {...bsDialogProps} />
+```
+
+tips: if you use the connected version you can do `onHideDispatch`
+
+
 ## v0.165.0
 
 (#1156) have change the modal CSS to align it to guideline. If you have custom CSS or if you import some of the file directly it can be broken:

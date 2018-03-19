@@ -7,29 +7,9 @@ This document aims to ease the WIP migration from a version to another by provid
 * PR: [fix(components/Dialog): spread props](https://github.com/Talend/ui/pull/1159)
 * Changes:
 
-Before
-```javascript
-	const bsDialogProps = {
-		dialogClassName: 'tmc-conductor-dialog',
-		keyboard: true,
-		onHide: dispatchProps.cancelItemsRemove,
-	};
-        return <Dialog bsDialogProps={bsDialogProps}/>
-```
-
-after
-
-```javascript
-	const bsDialogProps = {
-		dialogClassName: 'tmc-conductor-dialog',
-		keyboard: true,
-		onHide: dispatchProps.cancelItemsRemove,
-	};
-        return <Dialog {...bsDialogProps} />
-```
-
-tips: if you use the connected version you can do `onHideDispatch`
-
+| Before | After |
+|---|---|
+| props.bsDialogProps | all props are just spread to the Modal component |
 
 ## v0.165.0
 

@@ -5,7 +5,7 @@ This document aims to ease the WIP migration from a version to another by provid
 ## 0.172.0
 * component: ActionDropdown
 * PR: [https://github.com/Talend/ui/pull/1207](https://github.com/Talend/ui/pull/1207)
-Changes: 
+* Changes: 
 
 on settings, the actionCreator's props or payload is not supported anymore.
 

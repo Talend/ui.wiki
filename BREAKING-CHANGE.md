@@ -2,6 +2,18 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
+## 0.172.0
+* component: ActionDropdown
+# PR: [https://github.com/Talend/ui/pull/1207](https://github.com/Talend/ui/pull/1207)
+Changes: 
+
+on settings, the actionCreator's props or payload is not supported anymore.
+
+| Before | After |
+|---|---|
+| actionCreator:'myactionCreator' | onClickActionCreator:'myactionCreator' |
+
+
 ## 0.168.0
 * component: Dialog
 * PR: [fix(components/Dialog): spread props](https://github.com/Talend/ui/pull/1159)

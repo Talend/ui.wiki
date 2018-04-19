@@ -2,6 +2,18 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
+## Next version
+* component: Form (in packages/forms)
+* PR: [https://github.com/Talend/ui/pull/1282](https://github.com/Talend/ui/pull/1282)
+* Changes: 
+
+Adapt the component Form.js to call onChange and onSubmit with the same number of parameter as UIForm component. First is the event or null (we don't have the event with RJSF).
+
+| Function | Before  | After |
+| ------------- | ------------- | ------------- |
+| onChange | `props.onChange(...args)` | `props.onChange(null, ...args)`  |
+| onSubmit | `props.onSubmit(changes)` | `props.onSubmit(null, changes)`  |
+
 ## 0.172.0
 * component: ActionDropdown
 * PR: [https://github.com/Talend/ui/pull/1207](https://github.com/Talend/ui/pull/1207)

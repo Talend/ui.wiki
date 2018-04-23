@@ -2,7 +2,7 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
-## Next version
+## 0.180.0
 * component: Form (in packages/forms)
 * PR: [https://github.com/Talend/ui/pull/1282](https://github.com/Talend/ui/pull/1282)
 * Changes: 

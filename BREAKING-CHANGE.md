@@ -14,6 +14,16 @@ Adapt the component Form.js to call onChange and onSubmit with the same number o
 | onChange | `props.onChange(...args)` | `props.onChange(null, ...args)`  |
 | onSubmit | `props.onSubmit(changes)` | `props.onSubmit(null, changes)`  |
 
+* icons
+* PR: [feat: delete deprecated logo-(dp|ic|mc).svg](https://github.com/Talend/ui/pull/1285)
+* Changes: 
+
+| Icon | Changes |
+| ------------- | ------------- |
+| logo-dp | Removed. Use `tdp-(colored|negative|positive)` |
+| logo-ic | Removed. Use `tic-(colored|negative|positive)` |
+| logo-mc | Removed. Use `tmc-(colored|negative|positive)` |
+
 ## 0.172.0
 * component: ActionDropdown
 * PR: [https://github.com/Talend/ui/pull/1207](https://github.com/Talend/ui/pull/1207)

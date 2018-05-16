@@ -2,6 +2,61 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
+## Next version (0.185.0 ?)
+* Component: Forms
+* PR: [chore: upgrade react-jsonschema-form](https://github.com/Talend/ui/pull/986)
+* Changes : we upgraded react-jsonSchema-form to 1.0.0. They switched their validation to ajv (https://github.com/mozilla-services/react-jsonschema-form/releases/tag/v1.0.0)
+The boolean required property is invalid
+This is conform to [json schema spec](http://json-schema.org/latest/json-schema-validation.html#rfc.section.6.5.3)
+
+Before
+```json
+{
+    "jsonSchema": {
+        "title": "Form with live validation",
+        "type": "object",
+        "properties": {
+            "name": {
+                "title": "Name",
+                "type": "string",
+                "minLength": 3,
+                "required": true
+            },
+            "email": {
+                "title": "Email",
+                "type": "string",
+                "pattern": "^\\S+@\\S+$",
+                "minLength": 5,
+                "required": true
+            }
+        }
+    }
+}
+```
+After
+```json
+{
+    "jsonSchema": {
+        "title": "Form with live validation",
+        "type": "object",
+        "required": ["name", "email"],
+        "properties": {
+            "name": {
+                "title": "Name",
+                "type": "string",
+                "minLength": 3
+            },
+            "email": {
+                "title": "Email",
+                "type": "string",
+                "pattern": "^\\S+@\\S+$",
+                "minLength": 5
+            }
+        }
+    }
+}
+```
+
 ## 0.180.0
 * component: Form (in packages/forms)
 * PR: [https://github.com/Talend/ui/pull/1282](https://github.com/Talend/ui/pull/1282)

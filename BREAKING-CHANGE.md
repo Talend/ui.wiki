@@ -2,7 +2,7 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
-## Next version (0.185.0 ?)
+## Next version (0.186.0 ?)
 * Component: Forms
 * PR: [chore: upgrade react-jsonschema-form](https://github.com/Talend/ui/pull/986)
 * Changes : we upgraded react-jsonSchema-form to 1.0.0. They switched their validation to ajv (https://github.com/mozilla-services/react-jsonschema-form/releases/tag/v1.0.0).

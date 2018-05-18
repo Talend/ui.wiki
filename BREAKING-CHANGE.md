@@ -3,11 +3,50 @@ Before 1.0, the stack do NOT follow semver version in releases.
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
 ## Next version (0.186.0 ?)
+* Package: CMF
+* PR: [feat(cmf/TUI-113): make cmf a framework](https://github.com/Talend/ui/pull/1293)
+* Changes : We don't export the internals anymore so the setup is now more easy.
+
+
 * Component: Forms
 * PR: [chore: upgrade react-jsonschema-form](https://github.com/Talend/ui/pull/986)
 * Changes : we upgraded react-jsonSchema-form to 1.0.0. They switched their validation to ajv (https://github.com/mozilla-services/react-jsonschema-form/releases/tag/v1.0.0).
 The boolean required property is invalid
 This is conform to [json schema spec](http://json-schema.org/latest/json-schema-validation.html#rfc.section.6.5.3)
+
+Before :
+you were able to import many internal stuff, which has been removed:
+
+* App
+* RegistryProvider
+* UIRouter
+* history
+* store
+* reducers
+* httpMiddleware
+* getErrorMiddleware
+
+They have all been removed because now you just have to use bootstrap api to start your project
+
+After:
+
+```javascript
+import '@talend/bootstrap-theme/src/theme/theme.scss';
+import 'focus-outline-manager';
+import cmf from '@talend/react-cmf';
+import configure from './configure';
+import sagas from './sagas';
+
+configure.initialize();
+cmf.bootstrap({
+	middlewares: [],
+	settingsURL: '/settings.json',
+	saga: sagas.appSaga, // function* appSaga() {...}
+	sagaRouterConfig: sagas.routes, // { '/foo/bar': function* bar() {...}, ... },
+        ...manyMoreOptions
+});
+```
+
 
 Before
 ```json

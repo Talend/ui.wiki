@@ -43,6 +43,8 @@ cmf.bootstrap({
 
 ----
 
+## 0.186.0
+
 * Component: Forms
 * PR: [chore: upgrade react-jsonschema-form](https://github.com/Talend/ui/pull/986)
 * Changes : we upgraded react-jsonSchema-form to 1.0.0. They switched their validation to ajv (https://github.com/mozilla-services/react-jsonschema-form/releases/tag/v1.0.0).

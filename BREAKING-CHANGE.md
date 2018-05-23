@@ -41,6 +41,30 @@ cmf.bootstrap({
 });
 ```
 
+---
+
+* Component: Notification
+* PR: [chore: react-addons-css-transition-group to react-transition-group](https://github.com/Talend/ui/pull/1365)
+* Changes : Notification component needs `react-transition-group` instead of `react-addons-css-transition-group` to work. You need to update your app dependencies
+
+Before :
+```json
+{
+    "dependencies": {
+        "react-addons-css-transition-group": "15.6.2"
+    }
+}
+```
+
+After :
+```json
+{
+    "dependencies": {
+        "react-transition-group": "^2.3.1"
+    }
+}
+```
+
 ----
 
 ## 0.186.0

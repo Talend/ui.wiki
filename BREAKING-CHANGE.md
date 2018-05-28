@@ -25,6 +25,7 @@ yarn
 jscodeshift -t api_to_index.js ../../../YOUR_SRC_FOLDER
 ```
 
+-----
 
 * Package: CMF
 * PR: [feat(cmf/TUI-113): make cmf a framework](https://github.com/Talend/ui/pull/1293)

@@ -23,6 +23,7 @@ A codemode has been provided by the PR:
 cd ui/scripts/cmf
 yarn
 jscodeshift -t api_to_index.js ../../../YOUR_SRC_FOLDER
+```
 
 
 * Package: CMF

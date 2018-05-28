@@ -5,6 +5,27 @@ This document aims to ease the WIP migration from a version to another by provid
 ## Next version (0.187.0 ?)
 
 * Package: CMF
+* PR: [chore(cmf): simplify imports](https://github.com/Talend/ui/pull/1359)
+* Changes : You can't import api anymore.
+
+Before:
+```javascript
+import { api } from '@talend-react-cmf';
+```
+After:
+```javascript
+import api from '@talend-react-cmf';
+```
+
+A codemode has been provided by the PR:
+
+```
+cd ui/scripts/cmf
+yarn
+jscodeshift -t api_to_index.js ../../../YOUR_SRC_FOLDER
+
+
+* Package: CMF
 * PR: [feat(cmf/TUI-113): make cmf a framework](https://github.com/Talend/ui/pull/1293)
 * Changes : We don't export the internals anymore so the setup is now more easy.
 

@@ -2,7 +2,7 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
-## Next version (0.189.0 ?)
+## Next version (0.190.0 ?)
 
 * Package: CMF
 * PR: [feat(cmf/TUI-113): make cmf a framework](https://github.com/Talend/ui/pull/1293)

@@ -41,13 +41,10 @@ Lerna will
 * publish on npm
 * push the commits
 
-## get latest translations
+## Get latest translations
 
-you need a locales.zip file from documentation.
-upload it to the GitHub release as `locales.zip`
-If you don t have it you can take the previous one.
-
-build scripts of projects try to fetch this filename.
+You need a locales.zip file from documentation team and upload it to the GitHub release as `locales.zip`
+If you don't have it you can take the previous one.
 
 ## Publish showcase to surge
 

@@ -41,6 +41,14 @@ Lerna will
 * publish on npm
 * push the commits
 
+## get latest translations
+
+you need a locales.zip file from documentation.
+upload it to the GitHub release as `locales.zip`
+If you don t have it you can take the previous one.
+
+build scripts of projects try to fetch this filename.
+
 ## Publish showcase to surge
 
 ```

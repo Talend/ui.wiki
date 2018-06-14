@@ -2,45 +2,6 @@ Before 1.0, the stack do NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
 
-## 0.192.0
-
-* Package: CMF
-* PR: [feat(cmf/TUI-113): make cmf a framework](https://github.com/Talend/ui/pull/1293)
-* Changes : We don't export the internals anymore so the setup is now more easy.
-
-Before :
-you were able to import many internal stuff, which has been removed:
-
-* App
-* RegistryProvider
-* UIRouter
-* history
-* store
-* reducers
-* httpMiddleware
-* getErrorMiddleware
-
-They have all been removed because now you just have to use bootstrap api to start your project
-
-After:
-
-```javascript
-import '@talend/bootstrap-theme/src/theme/theme.scss';
-import 'focus-outline-manager';
-import cmf from '@talend/react-cmf';
-import configure from './configure';
-import sagas from './sagas';
-
-configure.initialize();
-cmf.bootstrap({
-	middlewares: [],
-	settingsURL: '/settings.json',
-	saga: sagas.appSaga, // function* appSaga() {...}
-	sagaRouterConfig: sagas.routes, // { '/foo/bar': function* bar() {...}, ... },
-        ...manyMoreOptions
-});
-```
-
 ## 0.188.0
 
 * Component: Notification

@@ -1,6 +1,12 @@
-Before 1.0, the stack do NOT follow semver version in releases.
+Before 1.0, the stack does NOT follow semver version in releases.
 
-This document aims to ease the WIP migration from a version to another by providing intels about what to do to migrate.
+This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
+
+## 0.193.0
+
+* Theme: Navbar
+* PR: [fix(theme/navbar): buttons line-height](https://github.com/Talend/ui/pull/1457)
+* Changes : Navbar must contains `.btn.btn-link` in order to preserve line-height and to display icons correctly
 
 ## 0.188.0
 

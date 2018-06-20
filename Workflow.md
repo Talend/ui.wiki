@@ -27,5 +27,5 @@ Breaking change will be possible the month after the release of the correspondin
 If you need a fix on previous stable release, you can create the branch `1_0_x` so we will release it on demand.
 
 Thoses branches are all protected, so you can't commit directly on it.
-When you create a feature PR, you target the feature branch.
-When you create a bugfix PR, you target master. Once merged, you have to create a cherry-pick PR on feature branch.
+* When you create a feature PR, you target the feature branch.
+* When you create a bugfix PR, you target master. Once merged, you have to create a cherry-pick PR on feature branch.

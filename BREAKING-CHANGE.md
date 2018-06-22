@@ -2,6 +2,17 @@ Before 1.0, the stack does NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
 
+## Next version (0.196.0)
+
+* Component: TreeView
+* PR: [chore(components/treeview): remove deprecated code](https://github.com/Talend/ui/pull/1446)
+* Changes
+
+| Props | Status  | Alternative |
+| ------------- | ------------- | ------------- |
+| itemSelectCallback | Removed | onSelect  |
+| itemToggleCallback | Removed | onClick |
+
 ## 0.193.0
 
 * Theme: Navbar

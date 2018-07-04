@@ -2,7 +2,7 @@ Before 1.0, the stack does NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
 
-## Next version (0.197.0)
+## Next version (0.199.0)
 
 * Component: cmfConnect
 * PR: [chore(TUI-142/cmf): remove deprecated getCollection #1408](https://github.com/Talend/ui/pull/1408)

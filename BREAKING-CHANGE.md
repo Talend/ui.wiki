@@ -4,15 +4,6 @@ This document aims to ease the WIP migration from a version to another by provid
 
 ## Next version (0.197.0)
 
-* Component: TreeView
-* PR: [chore(components/treeview): remove deprecated code](https://github.com/Talend/ui/pull/1446)
-* Changes
-
-| Props | Status  | Alternative |
-| ------------- | ------------- | ------------- |
-| itemSelectCallback | Removed | onSelect  |
-| itemToggleCallback | Removed | onClick |
-
 * Component: cmfConnect
 * PR: [chore(TUI-142/cmf): remove deprecated getCollection #1408](https://github.com/Talend/ui/pull/1408)
 * Changes:
@@ -39,6 +30,18 @@ function mapStateToProps(state) {
 }
 export default cmfConnect({ mapStateToProps })(MyComponent);
 ```
+
+## 0.197.0
+
+* Component: TreeView
+* PR: [chore(components/treeview): remove deprecated code](https://github.com/Talend/ui/pull/1446)
+* Changes
+
+| Props | Status  | Alternative |
+| ------------- | ------------- | ------------- |
+| itemSelectCallback | Removed | onSelect  |
+| itemToggleCallback | Removed | onClick |
+
 
 
 ## 0.193.0

@@ -2,7 +2,16 @@ Before 1.0, the stack does NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
 
-## Next version (0.199.0)
+
+## Next version (0.204.0)
+
+* Container: SubHeaderBar
+* PR: [feat(containers/editabletext): create container #1601](https://github.com/Talend/ui/pull/1601)
+* Changes:
+
+`editMode` flag is no longer managed by the SubHeaderBar container, but by the new EditableText container. The `getEditMode` selector has been removed.
+
+## 0.199.0
 
 * Component: cmfConnect
 * PR: [chore(TUI-142/cmf): remove deprecated getCollection #1408](https://github.com/Talend/ui/pull/1408)

@@ -3,7 +3,7 @@ Before 1.0, the stack does NOT follow semver version in releases.
 This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
 
 
-## Next version (0.204.0)
+## 0.204.0
 
 * Container: SubHeaderBar
 * PR: [feat(containers/editabletext): create container #1601](https://github.com/Talend/ui/pull/1601)

@@ -62,6 +62,7 @@ Then update the release page (https://github.com/Talend/ui/releases) :
 * update the release name with the Surge generated name
 * add the link to the surge url
 * add the changelog from last release to this release : `yarn run changelog`
+* add the breaking changes in the release note, don't forget to change the breaking change log to add the version
 
 ## Publish nexus artifacts
 

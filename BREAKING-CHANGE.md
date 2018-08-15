@@ -2,6 +2,36 @@ Before 1.0, the stack does NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
 
+## Next version
+
+* Component: PieChartIcon
+* PR: [feat(PieChart): improve a11y](https://github.com/Talend/ui/pull/1619)
+* Changes:
+
+Extra props provided to the component are now spread on the svg element, not the span container.
+
+Example:
+```
+import PieChart from '@talend/react-components/lib/PieChart';
+
+<PieChart aria-label='My text alternative' />
+```
+
+Before
+```
+<span arial-label='My text alternative'>
+    <svg></svg>
+    <span></span>
+</span>
+```
+
+After
+```
+<span>
+    <svg arial-label='My text alternative'></svg>
+    <span></span>
+</span>
+```
 
 ## 0.204.0
 

@@ -33,6 +33,9 @@ After
 </span>
 ```
 
+***
+
+
 * Component: ObjectViewer
 * PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
 * Changes:

@@ -33,6 +33,19 @@ After
 </span>
 ```
 
+* Component: ObjectViewer
+* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
+* Changes:
+
+Props.onMouseOver has been removed.
+
+Example:
+```
+import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
+
+<ObjectViewer onMouseOver={mouseOverFn} />
+```
+
 ## 0.204.0
 
 * Container: SubHeaderBar

@@ -4,6 +4,21 @@ This document aims to ease the WIP migration from a version to another by provid
 
 ## Next version
 
+* Component: ObjectViewer
+* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
+* Changes:
+
+Props.onMouseOver has been removed.
+
+Example:
+```
+import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
+
+<ObjectViewer onMouseOver={mouseOverFn} />
+```
+
+## v0.205.0
+
 * Component: PieChartIcon
 * PR: [feat(PieChart): improve a11y](https://github.com/Talend/ui/pull/1619)
 * Changes:
@@ -31,22 +46,6 @@ After
     <svg arial-label='My text alternative'></svg>
     <span></span>
 </span>
-```
-
-***
-
-
-* Component: ObjectViewer
-* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
-* Changes:
-
-Props.onMouseOver has been removed.
-
-Example:
-```
-import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
-
-<ObjectViewer onMouseOver={mouseOverFn} />
 ```
 
 ## 0.204.0

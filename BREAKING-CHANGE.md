@@ -8,7 +8,7 @@ This document aims to ease the WIP migration from a version to another by provid
 * PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1641)
 * Changes:
 
-The component was only a bar, with buttons, but not anymore. It takes a props.children to properly place it in the selected tab panel.   
+**Change 1:** The component was only a bar, with buttons, but not anymore. It takes a props.children to properly place it in the selected tab panel.   
 Before 
 ```
 <TabBar items={items} selectedKey={selectedKey} ... />
@@ -33,7 +33,7 @@ const selectedItem = items.find(item => selectedKey === item.key);
 </TabBar
 ```
 
-TabBar doesn't pass items id anymore. They are generated based on the id passed to TabBar.  
+**Change 2:** TabBar doesn't pass items id anymore. They are generated based on the id passed to TabBar.  
 Before
 ```
 const items = [

@@ -17,7 +17,9 @@ import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
 <ObjectViewer onMouseOver={mouseOverFn} />
 ```
 
-## 0.207.0
+
+***
+
 
 * Forms: UIForm
 * PR: [chore(UIForms): enhance uischema condition format](https://github.com/Talend/ui/pull/1639)

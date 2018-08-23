@@ -9,6 +9,7 @@ This document aims to ease the WIP migration from a version to another by provid
 * Changes:
 
 **Change 1:**  
+  
 The component was only a bar, with buttons, but not anymore. It takes a props.children to properly place it in the selected tab panel.   
 Before 
 ```
@@ -35,6 +36,7 @@ const selectedItem = items.find(item => selectedKey === item.key);
 ```
 
 **Change 2:**  
+  
 TabBar doesn't pass items id anymore. They are generated based on the id passed to TabBar.  
 Before
 ```
@@ -59,6 +61,7 @@ const items = [
 ```
 
 **Note:**  
+  
 If you still want to manage the panels outside, you can still generate the tab ids to match your panels `aria-describedby`.
 
 ```

@@ -4,6 +4,74 @@ This document aims to ease the WIP migration from a version to another by provid
 
 ## Next version
 
+* Component: TabBar
+* PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1641)
+* Changes:
+
+The component was only a bar, with buttons, but not anymore. It takes a props.children to properly place it in the selected tab panel.   
+Before 
+```
+<TabBar items={items} selectedKey={selectedKey} ... />
+{items.map(({ item, index }) => {
+	if (selectedKey !== item.key) {
+		return null;
+	}
+	return (
+		<div key={index} aria-describedby={item.id}>
+			My Tab {item.label} content
+		</div>
+	);
+})}
+```
+
+After
+```
+const selectedItem = items.find(item => selectedKey === item.key);
+
+<TabBar items={items} selectedKey={selectedKey} ... >
+	My Tab {selectedItem.label} content
+</TabBar
+```
+
+TabBar doesn't pass items id anymore. They are generated based on the id passed to TabBar.  
+Before
+```
+const items = [
+	{ id: 'my-custom-tab-1', key: '1', label: 'Tab 1' },
+	{ id: 'my-custom-tab-2', key: '2', label: 'Tab 2' },
+	{ id: 'my-custom-tab-3', key: '3', label: 'Tab 3' },	
+];
+
+<TabBar items={items} ... />
+```
+
+After
+```
+const items = [
+	{ key: '1', label: 'Tab 1' },
+	{ key: '2', label: 'Tab 2' },
+	{ key: '3', label: 'Tab 3' },	
+];
+
+<TabBar id="my-custom" items={items} ... />
+```
+
+If you still want to manage the panels outside, you can still generate the tab ids to match your panels `aria-describedby`.
+
+```
+function generateChildId(key, kind) {
+	if (kind === 'tab') {
+		return `my-custom-id-${key}`;
+	}
+	return null;
+}
+
+<TabBar items={items} generateChildId={generateChildId} ... />
+```
+
+***
+
+
 * Component: ObjectViewer
 * PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
 * Changes:

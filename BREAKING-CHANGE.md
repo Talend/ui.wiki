@@ -15,7 +15,7 @@ Example:
 import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
 
 <ObjectViewer onMouseOver={mouseOverFn} />
-
+```
 
 ## 0.207.0
 

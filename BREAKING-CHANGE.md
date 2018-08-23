@@ -15,7 +15,15 @@ Example:
 import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
 
 <ObjectViewer onMouseOver={mouseOverFn} />
-```
+
+
+## 0.207.0
+
+* Forms: UIForm
+* PR: [chore(UIForms): enhance uischema condition format](https://github.com/Talend/ui/pull/1639)
+* Changes:
+
+`conditions` uiSchema entry is now an object supporting recursivity.
 
 ## v0.205.0
 

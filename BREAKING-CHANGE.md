@@ -92,8 +92,7 @@ import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
 ```
 
 
-***
-
+## v0.206.0
 
 * Forms: UIForm
 * PR: [chore(UIForms): enhance uischema condition format](https://github.com/Talend/ui/pull/1639)

@@ -8,7 +8,7 @@ There are two way to check your coding style and have your contribution merged.
 
 ### Inner function
 **Rule**
-Avoid inner function creation, i.e. a function inside another function and having it called. Try to have your function created as close as possible as the Global Execution Context. 
+Avoid inner function creation, i.e. a function inside another function and having it called. Try to have your function created as close as possible to the Global Execution Context. 
 
 **Why**
 * Performance (https://jsfiddle.net/cateland/vdekrwrL/)
@@ -23,7 +23,7 @@ Avoid lambda when
 
 **Why**
 * It doesn't increase readability
-* If an error happen inside the function name will not appear on the error stacktrace.
+* If an error happen inside, the function name will not appear on the error stacktrace.
 
 KO
 
@@ -64,7 +64,7 @@ Performance (https://jsfiddle.net/cateland/mdp7krLz/8/)
 ## Ternary operation
 
 **Rule**
-Avoid using ternary expression if it need to fit on more than one line
+Avoid using ternary expression if it needs to fit on more than one line
 
 **Why**
 Ternary is less human readable than if statement. When too long, it becomes really hard to read.

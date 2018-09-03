@@ -24,7 +24,16 @@ Every bugfixes must be merged into `master`, then cherry-picked on `maintenance`
 
 Bugfix releases are done on demand.
 
-## Breaking change
+## Major / Breaking change 
 
-You can add deprecation warning but you must keep compatibility with the previous API.  
-Breaking change will be possible months after the release of the corresponding feature branch.
+We want to plan breaking changes.
+So we will do major release on sep / dec / feb / may.
+Once a major release is done, the previous major is kept as it is. Maintenance will be done on demand.
+
+You can follow the backlog on jira: https://jira.talendforge.org/secure/RapidBoard.jspa?projectKey=TUI&rapidView=345&view=planning
+
+<!---
+Each branch will contains the release major version number like `3_x_sep_2018`
+-->
+
+On master you can add deprecation warning but you must keep compatibility with the previous API in the current major release.

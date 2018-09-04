@@ -11,7 +11,7 @@ We use [locales branch](https://github.com/Talend/ui/tree/locales) to store the 
 
 In each release note we will add a `Translation` chapter that give the URL to use + history of the translations
 
-In a short future translation team will have a remote tool so we will be able to automate some of the manual tasks.
+In a short term translation team will have a remote tool so we will be able to automate some of the manual tasks.
 
 # Worflow
 

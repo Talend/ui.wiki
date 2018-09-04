@@ -4,6 +4,33 @@ This document aims to ease the WIP migration from a version to another by provid
 
 ## Next version
 
+* Component: Treeview
+* PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1650)
+* Changes: props.onClick has been replaced with props.onToggle (more explicit)
+
+Before
+```
+import TreeView from '@talend/react-components/lib/TreeView'
+
+function MyComponent(props) {
+	...
+	return <TreeView onClick={toggleHandler} ... />
+}
+```
+
+After
+```
+import TreeView from '@talend/react-components/lib/TreeView'
+
+function MyComponent(props) {
+	...
+	return <TreeView onToggle={toggleHandler} ... />
+}
+```
+
+***
+
+
 * Component: TabBar
 * PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1641)
 * Changes:

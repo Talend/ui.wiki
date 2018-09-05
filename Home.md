@@ -6,6 +6,7 @@ Welcome to the Talend UI wiki!
 2. [Pull Request and CI](https://github.com/Talend/ui/wiki/Pull-Request-process)
 3. [Release Workflow](https://github.com/Talend/ui/wiki/Workflow)
 4. [How to release a new version](https://github.com/Talend/ui/wiki/Release)
+5. [Translations (I18N)](https://github.com/Talend/ui/wiki/Translations-(i18n))
 
 ## Coding style
 

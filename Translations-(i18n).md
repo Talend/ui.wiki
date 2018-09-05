@@ -9,8 +9,6 @@ We use [i18next](https://www.i18next.com/) as the main tool to manage translatio
 
 We use [locales branch](https://github.com/Talend/ui/tree/locales) to store the translations.
 
-In each release note we will add a `Translation` chapter that give the URL to use + history of the translations
-
 In a short term translation team will have a remote tool so we will be able to automate some of the manual tasks.
 
 # Worflow

@@ -15,8 +15,13 @@ In a short term translation team will have a remote tool so we will be able to a
 
 # Worflow
 
+Extraction of UI messages: `yarn run extract-i18n`
+This command extract the translation into `i18n` folder.
+
+Send them to the translation team.
+
+Once you got the result commit it into the `locales` branch.
+Tag the `locales` branch using `locales-x.y.z` where x.y.z is the UI corresponding version.
+So we can script the download of this resources into each webapp.
+
 In app you should add in your build script a curl command to download a given version of the translations so you don t put those resources in the repository.
-
-# TODO
-
-We want to test tags to align versions of translations with UI versions so a URL to download them could stay the same but the content may be updated by the translation team.

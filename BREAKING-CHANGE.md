@@ -50,6 +50,8 @@ class MyComponent extends React.Component {
 
 	toggleHandler(event, item) {}
 
+	toggleAllHandler(event, itemsToToggle) {}
+
 	selectHandler(event, item) {}
 
 	render() {
@@ -59,6 +61,7 @@ class MyComponent extends React.Component {
 				structure={structure}
 				selectedId={'first'}
 				onToggle={this.toggleHandler}
+				onToggleAllSiblings={this.toggleAllHandler}
 				onSelect={this.selectHandler}
 				...
 			/>
@@ -77,18 +80,59 @@ class MyComponent extends React.Component {
 
 | Before | After | Explanation |
 |---|---|---|
-|  |  |  |
-|  |  |  |
-|  |  |  |
-Props.onMouseOver has been removed.
+| `props.onMouseOver` | - | Not accessible. This would introduce performance issues with keyboad navigation. But this is not used, so let's remove it. |
+| `props.onSelect(event, jsonpath)` | `props.onSelect(event, { jsonpath })` | This simplifies the code. This is triggered through TreeGesture HOC that takes an item and pass it through to the props callback. This is simple and compatible with TreeView and the new ObjectViewer apis. |
+| - | Required `props.onToggleAllSiblings(event, siblings)` | This is for accessibility. It is triggered on `*` keydown to expand all the nodes at the same level |
+ has been removed.
 
-Example:
+Before
 ```
 import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
 
-<ObjectViewer onMouseOver={mouseOverFn} />
+class MyComponent extends React.Component {
+	...
+
+	mouseOverHandler(event, item) {}
+
+	selectHandler(event, jsonpath) {}
+
+	render() {
+		return (
+			<ObjectViewer
+				onMouseOver={this.mouseOverHandler}
+				onSelect=(this.selectHandler}
+				...
+			/>
+		);
+	}
+}
+
 ```
 
+After
+```
+import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
+
+class MyComponent extends React.Component {
+	...
+
+	selectHandler(event, jsonpath) {}
+
+	toggleAllHandler(event, itemsToToggle) {}
+
+	render() {
+		return (
+			<ObjectViewer
+				onMouseOver={this.mouseOverHandler}
+				onSelect=(this.selectHandler}
+				onToggleAllSiblings={this.toggleAllHandler}
+				...
+			/>
+		);
+	}
+}
+
+```
 
 ***
 

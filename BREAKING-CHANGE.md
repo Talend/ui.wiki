@@ -123,7 +123,6 @@ class MyComponent extends React.Component {
 	render() {
 		return (
 			<ObjectViewer
-				onMouseOver={this.mouseOverHandler}
 				onSelect=(this.selectHandler}
 				onToggleAllSiblings={this.toggleAllHandler}
 				...

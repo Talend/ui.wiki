@@ -6,7 +6,7 @@ This document aims to ease the WIP migration from a version to another by provid
 
 * Component: Treeview
 * PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1650)
-* Changes:
+* Changes: This impacts only the component. If you use the cmf container, it works as expected.
 
 | Before | After | Explanation |
 |---|---|---|
@@ -15,8 +15,6 @@ This document aims to ease the WIP migration from a version to another by provid
 | `props.structure[].toggled` | `props.structure[].isOpened` | Toggle means the switch of a 2-state element. Toggled is not explicit at all (opened/closed/depending-on-initial-state ?) |
 | `onToggle/onSelect (item)` | `onToggle/onSelect (event, item)` | This is to align the apis so we can wrap them with the same HOC as ObjectViewer for gesture |
 | - | Required `props.onToggleAllSiblings(event, siblings)` | This is for accessibility. It is triggered on `*` keydown to expand all the nodes at the same level |
-
-This impacts only the component. If you use the cmf container, it works as expected.
 
 Before
 ```

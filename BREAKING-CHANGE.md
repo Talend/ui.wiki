@@ -7,18 +7,37 @@ This document aims to ease the WIP migration from a version to another by provid
 * Component: Treeview
 * PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1650)
 * Changes:
-1. props.onClick has been replaced with props.onToggle (more explicit)
-2. props.structure[].selected has been replaces with props.selectedId
+
+| Before | After | Explanation |
+|---|---|---|
+| `props.onClick` | `props.onToggle` | This api was awful, ask anyone when is it triggered (select/toggle ?) |
+| `props.structure[].selected` | `props.selectedId` |  |
+| `props.structure[].toggled` | `props.structure[].isOpened` | Toggle means the switch of a 2-state element. Toggled is not explicit at all (opened/closed/depending-on-initial-state ?) |
+| `onToggle/onSelect (item)` | `onToggle/onSelect (event, item)` | This is to align the apis so we can wrap them with the same HOC as ObjectViewer for gesture |
+| - | Required `props.onToggleAllSiblings(event, siblings)` | This is for accessibility. It is triggered on `*` keydown to expand all the nodes at the same level |
 
 Before
 ```
 import TreeView from '@talend/react-components/lib/TreeView'
 
-function MyComponent(props) {
+class MyComponent extends React.Component {
 	...
 
-	const structure = [{ id: 'first', name: 'awesome folder', selected: true }];
-	return <TreeView structure={structure} onClick={toggleHandler} ... />
+	toggleHandler(item) {}
+
+	selectHandler(item) {}
+
+	render() {
+		const structure = [{ id: 'first', name: 'awesome folder', selected: true, toggled: true }];
+		return (
+			<TreeView
+				structure={structure}
+				onClick={this.toggleHandler}
+				onSelect={this.selectHandler}
+				...
+			/>
+		);
+	}
 }
 ```
 
@@ -26,10 +45,25 @@ After
 ```
 import TreeView from '@talend/react-components/lib/TreeView'
 
-function MyComponent(props) {
+class MyComponent extends React.Component {
 	...
-	const structure = [{ id: 'first', name: 'awesome folder' }];
-	return <TreeView structure={structure} selectedId={'first'} onToggle={toggleHandler} ... />
+
+	toggleHandler(event, item) {}
+
+	selectHandler(event, item) {}
+
+	render() {
+		const structure = [{ id: 'first', name: 'awesome folder', isOpened: true }];
+		return (
+			<TreeView
+				structure={structure}
+				selectedId={'first'}
+				onToggle={this.toggleHandler}
+				onSelect={this.selectHandler}
+				...
+			/>
+		);
+	}
 }
 ```
 

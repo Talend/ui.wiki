@@ -5,7 +5,7 @@ This document aims to ease the WIP migration from a version to another by provid
 ## Next version
 
 * Component: Treeview
-* PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1650)
+* PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1650) and [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
 * Changes: This impacts only the component. If you use the cmf container, it works as expected.
 
 | Before | After | Explanation |

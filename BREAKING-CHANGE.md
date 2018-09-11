@@ -16,6 +16,8 @@ This document aims to ease the WIP migration from a version to another by provid
 | `onToggle/onSelect (item)` | `onToggle/onSelect (event, item)` | This is to align the apis so we can wrap them with the same HOC as ObjectViewer for gesture |
 | - | Required `props.onToggleAllSiblings(event, siblings)` | This is for accessibility. It is triggered on `*` keydown to expand all the nodes at the same level |
 
+This impacts only the component. If you use the cmf container, it works as expected.
+
 Before
 ```
 import TreeView from '@talend/react-components/lib/TreeView'

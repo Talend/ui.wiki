@@ -67,6 +67,29 @@ class MyComponent extends React.Component {
 }
 ```
 
+
+***
+
+
+* Component: ObjectViewer
+* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
+* Changes: This impacts only the component. If you use the cmf container, it works as expected.
+
+| Before | After | Explanation |
+|---|---|---|
+|  |  |  |
+|  |  |  |
+|  |  |  |
+Props.onMouseOver has been removed.
+
+Example:
+```
+import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
+
+<ObjectViewer onMouseOver={mouseOverFn} />
+```
+
+
 ***
 
 
@@ -139,22 +162,6 @@ function generateChildId(key, kind) {
 }
 
 <TabBar items={items} generateChildId={generateChildId} ... />
-```
-
-***
-
-
-* Component: ObjectViewer
-* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
-* Changes:
-
-Props.onMouseOver has been removed.
-
-Example:
-```
-import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
-
-<ObjectViewer onMouseOver={mouseOverFn} />
 ```
 
 

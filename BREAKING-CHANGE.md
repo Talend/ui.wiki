@@ -4,6 +4,67 @@ This document aims to ease the WIP migration from a version to another by provid
 
 ## Next version
 
+* Component: ObjectViewer
+* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
+* Changes: This impacts only the component. If you use the cmf container, it works as expected.
+
+| Before | After | Explanation |
+|---|---|---|
+| `props.onMouseOver` | - | Not accessible. This would introduce performance issues with keyboad navigation. But this is not used, so let's remove it. |
+| `props.onSelect(event, jsonpath)` | `props.onSelect(event, { jsonpath })` | This simplifies the code. This is triggered through TreeGesture HOC that takes an item and pass it through to the props callback. This is simple and compatible with TreeView and the new ObjectViewer apis. |
+| - | Required `props.onToggleAllSiblings(event, siblings)` | This is for accessibility. It is triggered on `*` keydown to expand all the nodes at the same level |
+ has been removed.
+
+Before
+```
+import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
+
+class MyComponent extends React.Component {
+	...
+
+	mouseOverHandler(event, item) {}
+
+	selectHandler(event, jsonpath) {}
+
+	render() {
+		return (
+			<ObjectViewer
+				onMouseOver={this.mouseOverHandler}
+				onSelect=(this.selectHandler}
+				...
+			/>
+		);
+	}
+}
+
+```
+
+After
+```
+import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
+
+class MyComponent extends React.Component {
+	...
+
+	selectHandler(event, jsonpath) {}
+
+	toggleAllHandler(event, itemsToToggle) {}
+
+	render() {
+		return (
+			<ObjectViewer
+				onSelect=(this.selectHandler}
+				onToggleAllSiblings={this.toggleAllHandler}
+				...
+			/>
+		);
+	}
+}
+
+```
+
+## v0.209.0
+
 * Component: UIForm
 * PR [feat(forms/conditions/TCOMP-1029): add jsonLogic condition](https://github.com/Talend/ui/pull/1660)
 * Changes: conditions expression for widget rendering is now based on http://jsonlogic.com/
@@ -92,71 +153,7 @@ class MyComponent extends React.Component {
 }
 ```
 
-
-***
-
-
-* Component: ObjectViewer
-* PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)
-* Changes: This impacts only the component. If you use the cmf container, it works as expected.
-
-| Before | After | Explanation |
-|---|---|---|
-| `props.onMouseOver` | - | Not accessible. This would introduce performance issues with keyboad navigation. But this is not used, so let's remove it. |
-| `props.onSelect(event, jsonpath)` | `props.onSelect(event, { jsonpath })` | This simplifies the code. This is triggered through TreeGesture HOC that takes an item and pass it through to the props callback. This is simple and compatible with TreeView and the new ObjectViewer apis. |
-| - | Required `props.onToggleAllSiblings(event, siblings)` | This is for accessibility. It is triggered on `*` keydown to expand all the nodes at the same level |
- has been removed.
-
-Before
-```
-import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
-
-class MyComponent extends React.Component {
-	...
-
-	mouseOverHandler(event, item) {}
-
-	selectHandler(event, jsonpath) {}
-
-	render() {
-		return (
-			<ObjectViewer
-				onMouseOver={this.mouseOverHandler}
-				onSelect=(this.selectHandler}
-				...
-			/>
-		);
-	}
-}
-
-```
-
-After
-```
-import ObjectViewer from '@talend/react-components/lib/ObjectViewer';
-
-class MyComponent extends React.Component {
-	...
-
-	selectHandler(event, jsonpath) {}
-
-	toggleAllHandler(event, itemsToToggle) {}
-
-	render() {
-		return (
-			<ObjectViewer
-				onSelect=(this.selectHandler}
-				onToggleAllSiblings={this.toggleAllHandler}
-				...
-			/>
-		);
-	}
-}
-
-```
-
-***
-
+****
 
 * Component: TabBar
 * PR: [feat(component/TabBar): improve a11y](https://github.com/Talend/ui/pull/1641)

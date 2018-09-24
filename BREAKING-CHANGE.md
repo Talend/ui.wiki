@@ -2,7 +2,7 @@ Before 1.0, the stack does NOT follow semver version in releases.
 
 This document aims to ease the WIP migration from a version to another by providing intel about what to do to migrate.
 
-## v0.210.0
+## v0.???.0
 
 * Component: ObjectViewer
 * PR: [feat(ObjectViewer): improve a11y](https://github.com/Talend/ui/pull/1616)

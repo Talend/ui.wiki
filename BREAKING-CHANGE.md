@@ -63,7 +63,7 @@ class MyComponent extends React.Component {
 
 ```
 
-## v0.210.0
+## v0.212.0
 * Component : Container/HeaderBar
 * PR [fix(Container) HeaderBar API remote response handling](https://github.com/Talend/ui/pull/1721)
 * Changes : Backend response has changed, adaptation were needed to handle the response and properly inject data into the component.

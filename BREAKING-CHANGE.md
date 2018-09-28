@@ -63,6 +63,37 @@ class MyComponent extends React.Component {
 
 ```
 
+## v0.210.0
+* Component : Container/HeaderBar
+* PR [fix(Container) HeaderBar API remote response handling](https://github.com/Talend/ui/pull/1721)
+* Changes : Backend response has changed, adaptation were needed to handle the response and properly inject data into the component.
+
+Before (backend response)
+
+```json
+[
+	{
+		"name": "Management Console",
+		"uri": "https://www.talend.com/products#tmc",
+		"icon": "tmc"
+	},
+	...
+]
+```
+
+After
+
+```json
+[
+	{
+		"id": "TMC",
+		"name": "Management Console",
+		"url": "https://www.talend.com/products#tmc",
+		"icon": "tmc"
+	},
+	...
+]
+```
 ## v0.209.0
 
 * Component: UIForm

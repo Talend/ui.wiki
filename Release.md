@@ -71,17 +71,3 @@ It is important to trigger that just after the npm packages release.
 1. Go to https://ci-common.datapwn.com/
 2. https://ci-common.datapwn.com/job/talend-ui_talend_ui_component_objects_master/ : Launch the job, that will build and publish the component-objects from master.
 3. https://ci-common.datapwn.com/job/talend-ui_talend_ui_icons_master/ : Launch the job, that will build and publish the icons from master.
-
-## Update maintenance branch
-
-Maintenance branch can have had some fixes, that doesn't appear on master. The idea is that, after each release of Talend/ui master, maintenance branch must reflect exactly master content.
-
-```
-> git co master
-> git pull
-> git co -b 'maintenance-buffer'
-> git merge -s ours maintenance
-> git co maintenance
-> git merge maintenance-buffer
-> git push origin maintenance
-```

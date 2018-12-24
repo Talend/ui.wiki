@@ -52,7 +52,8 @@ The library has been upgrade from 0.31.5 to 0.32.4.
 
 * Upgrade `react-bootstrap` in your app (you can use `Talend/ui > version > version.js` script to align all lib versions)
 * CollapsiblePanel has been adapted to a breaking change
-* Check in your app if the components that you use directly from `react-bootstrap` are still ok.
+* Check in your app if the components that you use directly from `react-bootstrap` are still ok
+* If you have automated tests involving CollapsiblePanel, they may fail as the HTML markup has changed
 
 ## Headings
 
@@ -64,3 +65,47 @@ Headings font-size has been adapted to fit guideline.
 
 * Check your apps headings compared to the [guideline](https://company-57688.frontify.com/document/92132#/design-principles/font-styles)
 * Remove the custom styles you may have.
+
+## React-CMF
+
+* PR: [chore(CMF/TUI-271): extract router as cmfModule](https://github.com/Talend/ui/pull/1842)
+
+The router has been extracted to its own module.
+
+**What to do**
+
+* PR: [feat(CMF/TUI-305): omitCMFProps is the default now](https://github.com/Talend/ui/pull/1854)
+
+By default, `cmfConnect()` set an omitCMFProps to `true` (previously `false`).  
+This means that the following props are not injected by default in your component
+* getComponent
+* componentId
+* dispatch
+* dispatchActionCreator
+* state props : setState, deleteState, updateState, state, initState
+
+**What to do**
+
+* configure your cmfConnect using `defaultState`, `withComponentRegistry`, `withComponentId`, `withDispatch`, `withDispatchActionCreator`
+
+```diff
+cmfConnect({
+    mapStateToProps,
+    ...
++    defaultState: { myStateKey: 'my state value' }, // this injects state props
++    withComponentRegistry: true,                    // injects getComponent
++    withComponentId: true,                          // injects componentId
++    withDispatch: true,                             // injects dispatch
++    withDispatchActionCreator: true,                // injects dispatchActionCreator
+})(MyComponent);
+```
+
+* to have the same behavior as before, injecting all props, pass the option to `false`
+
+```diff
+cmfConnect({
+    mapStateToProps,
+    ...
++    omitCMFProps: false,
+})(MyComponent);
+```

@@ -53,3 +53,14 @@ The library has been upgrade from 0.31.5 to 0.32.4.
 * Upgrade `react-bootstrap` in your app (you can use `Talend/ui > version > version.js` script to align all lib versions)
 * CollapsiblePanel has been adapted to a breaking change
 * Check in your app if the components that you use directly from `react-bootstrap` are still ok.
+
+## Headings
+
+* PR: [feat(TUI-298): update headings font size](https://github.com/Talend/ui/pull/1851)
+
+Headings font-size has been adapted to fit guideline.
+
+**What to do**
+
+* Check your apps headings compared to the [guideline](https://company-57688.frontify.com/document/92132#/design-principles/font-styles)
+* Remove the custom styles you may have.

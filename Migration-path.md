@@ -66,13 +66,77 @@ Headings font-size has been adapted to fit guideline.
 * Check your apps headings compared to the [guideline](https://company-57688.frontify.com/document/92132#/design-principles/font-styles)
 * Remove the custom styles you may have.
 
-## React-CMF
+## React-CMF router
 
 * PR: [chore(CMF/TUI-271): extract router as cmfModule](https://github.com/Talend/ui/pull/1842)
 
 The router has been extracted to its own module.
 
 **What to do**
+* Setup
+First setup it reading the [@talend/react-cmf-router documentation](https://www.npmjs.com/package/@talend/react-cmf-router).
+
+```diff
+import cmf from '@talend/react-cmf';
+import { browserHistory } from 'react-router';
++import getRouter from '@talend/react-cmf-router';
+
++const router = getRouter({ history, sagaRouterConfig });
+
+cmf.bootstrap({
+-    history: browserHistory,
+-    sagaRouterConfig,
++    modules: [router.cmfModule],
++    RootComponent: router.RootComponent,
+});
+```
+
+* matchPath
+
+```diff
+-import matchPath from '@talend/react-cmf/lib/sagaRouter/matchPath';
++import matchPath from '@talend/react-cmf/lib/matchPath';
+```
+
+* Selectors
+
+```diff
+-import cmf from '@talend/react-cmf';
++import { routerAPI } from '@talend/react-router';
+-cmf.selectors.router.getPath(state);
+-cmf.selectors.router.getLocation(state);
++routerAPI.selectors.getPath(state);
++routerAPI.selectors.getLocation(state);
+```
+
+* Saga documentTitle
+
+This saga is started by the module so if you have written down the following you have to update:
+
+```diff
+-import cmf from '@talend/react-cmf';
+
+-function* mainSaga() {
+-    yield fork(cmf.sagas.changeDocumentTitle);
+-}
+```
+
+* Redirect container rename
+
+It is exported and registered as `Redirect` but has a displayName="RedirectContainer".
+
+```diff
+{
+    "props": {
+-        "RedirectContainer#default": {
++        "Redirect#default": {
+            to: "/datastores"
+        }
+    }
+}
+```
+
+## React-CMF injected props
 
 * PR: [feat(CMF/TUI-305): omitCMFProps is the default now](https://github.com/Talend/ui/pull/1854)
 

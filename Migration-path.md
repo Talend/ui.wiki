@@ -1,5 +1,13 @@
 # 1.x --> 2.x
 
+## Summary
+
+* [Typeahead and Datalist](#typeahead-and-datalist): extra element rendering in dropdown
+* [React-bootstrap upgrade](#react-bootstrap-upgrade): Panel breaking change
+* [Headings](#headings): style update to match the guideline
+* [React-CMF router](#react-cmf-router): extraction in a dedicated module
+* [React-CMF injected props](#react-cmf-injected-props): some props are not injected by default anymore
+
 ## Typeahead and Datalist
 
 * PR: [fix(UIForm/Datalist): do not add empty value in title map](https://github.com/Talend/ui/pull/1918)

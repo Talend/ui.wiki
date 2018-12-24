@@ -81,8 +81,7 @@ Headings font-size has been adapted to fit guideline.
 The router has been extracted to its own module.
 
 **What to do**
-* Setup
-First setup it reading the [@talend/react-cmf-router documentation](https://www.npmjs.com/package/@talend/react-cmf-router).
+* Setup: reading the [@talend/react-cmf-router documentation](https://www.npmjs.com/package/@talend/react-cmf-router).
 
 ```diff
 import cmf from '@talend/react-cmf';

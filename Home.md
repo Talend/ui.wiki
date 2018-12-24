@@ -8,6 +8,9 @@ Welcome to the Talend UI wiki!
 4. [How to release a new version](https://github.com/Talend/ui/wiki/Release)
 5. [Translations (I18N)](https://github.com/Talend/ui/wiki/Translations-(i18n))
 
+## Migration path
+* [Migrate from 1.x to 2.x](https://github.com/Talend/ui/wiki/Migration-path#1x----2x)
+
 ## Coding style
 
 1. [HTML](https://github.com/Talend/ui/wiki/HTML-coding-style)

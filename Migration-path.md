@@ -2,11 +2,27 @@
 
 ## Summary
 
+* [EditableText](#editabletext): no more default font style
 * [Typeahead and Datalist](#typeahead-and-datalist): extra element rendering in dropdown
 * [React-bootstrap upgrade](#react-bootstrap-upgrade): Panel breaking change
 * [Headings](#headings): style update to match the guideline
 * [React-CMF router](#react-cmf-router): extraction in a dedicated module
 * [React-CMF injected props](#react-cmf-injected-props): some props are not injected by default anymore
+
+## EditableText
+
+* PR: [fix: SubHeader and Dialog headings](https://github.com/Talend/ui/pull/1933)
+
+The text mode style in EditableText has changed. We don't apply any default font style because you can insert any component you'd like.
+To have the same rendering as before you must style yourself the text
+
+```css
+.tc-editable-text-wording {
+	color: $black;
+	font-size: 1.4rem;
+	font-weight: 900;
+}
+```
 
 ## Typeahead and Datalist
 

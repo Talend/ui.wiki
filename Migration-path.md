@@ -104,7 +104,12 @@ import cmf from '@talend/react-cmf';
 import { browserHistory } from 'react-router';
 +import getRouter from '@talend/react-cmf-router';
 
-+const router = getRouter({ history, sagaRouterConfig });
++// Example of sagaRouterConfig
++const sagaRouterConfig = {
++    '/preparations': { saga: refresh, runOnExactMatch: true },
++    '/preparations/:folderId': { saga: refresh, runOnExactMatch: true },
++}:
++const router = getRouter({ history: browserHistory, sagaRouterConfig });
 
 cmf.bootstrap({
 -    history: browserHistory,

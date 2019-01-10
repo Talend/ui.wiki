@@ -103,6 +103,7 @@ The router has been extracted to its own module.
 import cmf from '@talend/react-cmf';
 import { browserHistory } from 'react-router';
 +import getRouter from '@talend/react-cmf-router';
++import AppLoader from '@talend/react-containers/lib/AppLoader';
 
 +// Example of sagaRouterConfig
 +const sagaRouterConfig = {
@@ -115,6 +116,7 @@ cmf.bootstrap({
 -    history: browserHistory,
 -    sagaRouterConfig,
 +    modules: [router.cmfModule],
++    AppLoader,
 +    RootComponent: router.RootComponent,
 });
 ```

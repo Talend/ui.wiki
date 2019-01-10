@@ -159,6 +159,23 @@ It is exported and registered as `Redirect` but has a displayName="RedirectConta
 }
 ```
 
+* Register `@talend/react-containers`
+
+To be able to use Talend React containers, you have to register them as module.
+
+```diff
+import cmf from '@talend/react-cmf';
++import ContainersModule from '@talend/react-containers';
+
+cmf.bootstrap({
+-    modules: [router.cmfModule],
++    modules: [
++        router.cmfModule,
++        ContainersModule,
++    ],
+});
+```
+
 ## React-CMF injected props
 
 * PR: [feat(CMF/TUI-305): omitCMFProps is the default now](https://github.com/Talend/ui/pull/1854)

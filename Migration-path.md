@@ -132,7 +132,7 @@ cmf.bootstrap({
 
 ```diff
 -import cmf from '@talend/react-cmf';
-+import { routerAPI } from '@talend/react-router';
++import { routerAPI } from '@talend/react-cmf-router';
 -cmf.selectors.router.getPath(state);
 -cmf.selectors.router.getLocation(state);
 +routerAPI.selectors.getPath(state);

@@ -5,7 +5,8 @@
 # UIForm
 
 * PR: []()
-The form triggers return can return properties (form data). This 
+The form triggers return can return properties (form data).
+
 In 2.x,
 - it can be an object or a modifier function
 - the object overrides the form properties **only in ComponentForm**, not UIForm

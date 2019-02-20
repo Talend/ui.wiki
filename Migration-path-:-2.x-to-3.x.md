@@ -12,7 +12,7 @@ In 2.x,
 - the object overrides the form properties **only in ComponentForm**, not UIForm
 - the modifier is applied in UIForm
 
-In 3.x, we move the trigger returns only in UIForm.
+In 3.x, we manage the trigger properties return only in UIForm.
 - if properties is an object, it overrides the UIForm data
 - if properties is a function, it apply that function on the UIForm data
 - the trigger properties return is no longer managed by ComponentForm

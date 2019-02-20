@@ -25,7 +25,7 @@ If you don't need to update something in the form, don't return it.
 
 ```diff
 function onTrigger({ properties, errors, schema, trigger }) {
-    // code that don't alter properties, but alter errors
+    // code that doesn't alter properties, but alter errors
     // ...
 
 -    return Promise.resolve({ properties, errors });

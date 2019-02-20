@@ -1,6 +1,4 @@
-# 1.x --> 2.x
-
-## Summary
+# Summary
 
 * [EditableText](#editabletext): no more default font style
 * [Typeahead and Datalist](#typeahead-and-datalist): extra element rendering in dropdown
@@ -9,7 +7,7 @@
 * [React-CMF router](#react-cmf-router): extraction in a dedicated module
 * [React-CMF injected props](#react-cmf-injected-props): some props are not injected by default anymore
 
-## EditableText
+# EditableText
 
 * PR: [fix: SubHeader and Dialog headings](https://github.com/Talend/ui/pull/1933)
 
@@ -24,7 +22,7 @@ To have the same rendering as before you must style yourself the text
 }
 ```
 
-## Typeahead and Datalist
+# Typeahead and Datalist
 
 * PR: [fix(UIForm/Datalist): do not add empty value in title map](https://github.com/Talend/ui/pull/1918)
 
@@ -66,7 +64,7 @@ It won't render anymore if the value is empty (`''`). In this case, children is 
 </Typeahead>
 ```
 
-## React-bootstrap upgrade
+# React-bootstrap upgrade
 
 * PR: [chore: Upgrade react-bootstrap](https://github.com/Talend/ui/pull/1890)
 
@@ -79,7 +77,7 @@ The library has been upgrade from 0.31.5 to 0.32.4.
 * Check in your app if the components that you use directly from `react-bootstrap` are still ok
 * If you have automated tests involving CollapsiblePanel, they may fail as the HTML markup has changed
 
-## Headings
+# Headings
 
 * PR: [feat(TUI-298): update headings font size](https://github.com/Talend/ui/pull/1851)
 
@@ -90,7 +88,7 @@ Headings font-size has been adapted to fit guideline.
 * Check your apps headings compared to the [guideline](https://company-57688.frontify.com/document/92132#/design-principles/font-styles)
 * Remove the custom styles you may have.
 
-## React-CMF router
+# React-CMF router
 
 * PR: [chore(CMF/TUI-271): extract router as cmfModule](https://github.com/Talend/ui/pull/1842)
 
@@ -183,7 +181,7 @@ cmf.bootstrap({
 });
 ```
 
-## React-CMF injected props
+# React-CMF injected props
 
 * PR: [feat(CMF/TUI-305): omitCMFProps is the default now](https://github.com/Talend/ui/pull/1854)
 

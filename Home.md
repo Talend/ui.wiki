@@ -10,6 +10,7 @@ Welcome to the Talend UI wiki!
 
 ## Migration path
 * [Migrate from 1.x to 2.x](https://github.com/Talend/ui/wiki/Migration-path-:-1.x-to-2.x)
+* [Migrate from 2.x to 3.x](https://github.com/Talend/ui/wiki/Migration-path-:-2.x-to-3.x)
 
 ## Coding style
 

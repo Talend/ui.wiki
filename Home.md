@@ -9,7 +9,7 @@ Welcome to the Talend UI wiki!
 5. [Translations (I18N)](https://github.com/Talend/ui/wiki/Translations-(i18n))
 
 ## Migration path
-* [Migrate from 1.x to 2.x](https://github.com/Talend/ui/wiki/Migration-path-:-1.x-----2.x)
+* [Migrate from 1.x to 2.x](https://github.com/Talend/ui/wiki/Migration-path-:-1.x-to-2.x)
 
 ## Coding style
 

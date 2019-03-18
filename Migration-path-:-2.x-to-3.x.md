@@ -48,6 +48,7 @@ For compatibility we deprecate it during 3.0 it will be removed in 4.0
 * PR: [#2081](https://github.com/Talend/ui/pull/2081)
 
 Avoid to generate SyntheticEvent automatically by providing an empty object instead of nested object with potential circular dependencies.
+
 If you need data from the event initial, implement your own handler and extract your data to build your own minimum meaningful payload
 
 ```snippet

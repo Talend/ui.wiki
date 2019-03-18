@@ -2,6 +2,7 @@
 
 * [UIForm](#uiform): trigger properties return
 * [Form](#form): deprecated
+# [CMF-onEvent](#CMF-onEvent): empty event
 
 # UIForm
 
@@ -42,7 +43,7 @@ The form can use uischema as object from the lib [react-jsonschema-form](https:/
 
 For compatibility we deprecate it during 3.0 it will be removed in 4.0
 
-# CMF - onEvent
+# CMF-onEvent
 
 * PR: [#2081](https://github.com/Talend/ui/pull/2081)
 

@@ -41,3 +41,30 @@ function onTrigger({ properties, errors, schema, trigger }) {
 The form can use uischema as object from the lib [react-jsonschema-form](https://www.github.com/mozilla-services/react-jsonschema-form). This is deprecated, you should now use UIForm schema.
 
 For compatibility we deprecate it during 3.0 it will be removed in 4.0
+
+# CMF - onEvent
+
+* PR: [#2081](https://github.com/Talend/ui/pull/2081)
+
+Avoid to generate SyntheticEvent automatically by providing an empty object instead of nested object with potential circular dependencies.
+If you need data from the event initial, implement your own handler and extract your data to build your own minimum meaningful payload
+
+```snippet
+// before
+const submitButtonProps = {
+	type: 'submit',
+	label: 'Select that',
+	onClickDispatch: { type: SUBMIT_ACTION },
+};
+
+// after
+const submitButtonProps = dispatch => {
+	const dispatchSubmit = e =>
+		dispatch({ type: SUBMIT_ACTION, payload: { target: e.target } });
+	return {
+		type: 'submit',
+		label: 'Select that',
+		onClick: dispatchSubmit,
+	};
+};
+```

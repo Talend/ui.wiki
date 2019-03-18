@@ -2,7 +2,7 @@
 
 * [UIForm](#uiform): trigger properties return
 * [Form](#form): deprecated
-# [CMF-onEvent](#CMF-onEvent): empty event
+* [CMF-onEvent](#CMF-onEvent): empty event
 
 # UIForm
 

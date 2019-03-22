@@ -2,7 +2,7 @@
 
 * [UIForm](#uiform): trigger properties return
 * [Form](#form): deprecated
-* [CMF-onEvent](#CMF-onEvent): empty event
+* [CMF](#CMF): remove event from onEvent and cmf.bootstrap has no default settings url anymore
 
 # UIForm
 

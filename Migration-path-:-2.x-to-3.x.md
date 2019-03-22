@@ -6,7 +6,7 @@
 
 # UIForm
 
-* PR: []()
+* PR: [#2040 feat(UIForm): trigger properties management from ComponentForm to UIForm](https://github.com/Talend/ui/pull/2040)
 The form triggers return can return properties (form data).
 
 In 2.x,
@@ -37,15 +37,15 @@ function onTrigger({ properties, errors, schema, trigger }) {
 
 # Form
 
-* PR: [#282](https://github.com/Talend/ui/pull/2082)
+* PR: [#282 chore(TUI-364): remove react-jsonschema-form dep](https://github.com/Talend/ui/pull/2082)
 
 The form can use uischema as object from the lib [react-jsonschema-form](https://www.github.com/mozilla-services/react-jsonschema-form). This is deprecated, you should now use UIForm schema.
 
 For compatibility we deprecate it during 3.0 it will be removed in 4.0
 
-# CMF-onEvent
+# CMF
 
-* PR: [#2081](https://github.com/Talend/ui/pull/2081)
+* PR: [#2081 fix(cmf): remove automatic event from onEvent](https://github.com/Talend/ui/pull/2081)
 
 Avoid to generate SyntheticEvent automatically by providing an empty object instead of nested object with potential circular dependencies.
 
@@ -70,3 +70,19 @@ const submitButtonProps = dispatch => {
 	};
 };
 ```
+
+* PR: [#2110 feat(cmf): allow bootstrap without settings](https://github.com/Talend/ui/pull/2110)
+
+`cmf.bootstrap` doesn't have a default settingsURL value anymore. Without settingsURL, no settings will be fetched.  
+
+To set back the previous behavior, you just need to pass the settingsURL
+```javascript
+// before
+cmf.bootstrap({
+    // attributes without settingsURL
+});
+
+// after
+cmf.bootstrap({
+    settingsURL: '/settings.json'
+});

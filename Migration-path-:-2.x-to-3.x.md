@@ -37,7 +37,7 @@ function onTrigger({ properties, errors, schema, trigger }) {
 
 # Form
 
-* PR: [#282 chore(TUI-364): remove react-jsonschema-form dep](https://github.com/Talend/ui/pull/2082)
+* PR: [#282 chore(TUI-364): remove react-jsonschema-form dep](https://github.com/Talend/ui/pull/2112)
 
 The form can use uischema as object from the lib [react-jsonschema-form](https://www.github.com/mozilla-services/react-jsonschema-form). This is deprecated, you should now use UIForm schema.
 
@@ -45,7 +45,7 @@ For compatibility we deprecate it during 3.0 it will be removed in 4.0
 
 # CMF
 
-* PR: [#2081 fix(cmf): remove automatic event from onEvent](https://github.com/Talend/ui/pull/2081)
+* PR: [#2081 fix(cmf): remove automatic event from onEvent](https://github.com/Talend/ui/pull/2112)
 
 Avoid to generate SyntheticEvent automatically by providing an empty object instead of nested object with potential circular dependencies.
 

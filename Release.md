@@ -71,3 +71,11 @@ It is important to trigger that just after the npm packages release.
 1. Go to https://ci-common.datapwn.com/
 2. https://ci-common.datapwn.com/job/talend-ui_talend_ui_component_objects_master/ : Launch the job, that will build and publish the component-objects from master.
 3. https://ci-common.datapwn.com/job/talend-ui_talend_ui_icons_master/ : Launch the job, that will build and publish the icons from master.
+
+## i18n
+
+After release, go to [Jenkins Doc > i18n-product](https://jenkins-doc.datapwn.com/job/i18n-product/job/master/)
+
+1. Click on `build with parameters`
+2. Fill `projects`: `tui`, `action`: `extract`, and check `commit` (to push to XTM).
+3. Click on `Build`

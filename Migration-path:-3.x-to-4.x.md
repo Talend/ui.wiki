@@ -2,6 +2,7 @@
 
 * [Form](#form): old forms deprecation
 * [i18n](#i18n): upgrade i18next
+* [Breadcrumb](#breadcrumb): update from UX guideline
 
 # Form
 
@@ -94,4 +95,35 @@ export default withTranslation()(MyComponent);
 const TranslatedMyComponent = withTranslation()(MyComponent);
 TranslatedMyComponent.Item = SomeOtherComponent;
 export default TranslatedMyComponent;
+```
+
+# Breadcrumb
+
+UX guideline has been update, instead of having an ellipsis at the beginning of the breadcrumb, it is after the first element.
+
+**Before** we used `maxItems ` to specify how many items should be always displayed after the ellipsis button.
+
+| maxItems | example |
+|--- | --- |
+| 2 | `Home / Folder 1` |
+| 2 | `… / Folder 1 / Folder 2` |
+| 3 | `Home / Folder 1 / Folder 2` |
+| 3 | `… / Folder 2 / Folder 3 / Folder 4` |
+
+**Now**, root item is always visible, so we use `maxItems` to specify how many items should be displayed including root and the ellipsis button
+
+| maxItems | example |
+|--- | --- |
+| 3 | `Home / Folder 1 / Folder 2` |
+| 3 | `Home / … / Folder 3` |
+| 4 | `Home / … / Folder 3 / Folder 4` |
+| 4 | `Home / … / Folder 4 / Folder 5` |
+
+So if you used
+```jsx
+<Breadcrumb maxItems='2'  />
+``` 
+you must consider changing it to 
+```jsx
+<Breadcrumb maxItems='4'  />
 ```

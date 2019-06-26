@@ -99,6 +99,8 @@ export default TranslatedMyComponent;
 
 # Breadcrumb
 
+* PR: [#2257 feat(components/breadcrumb): refresh style](https://github.com/Talend/ui/pull/2257)
+
 UX guideline has been update, instead of having an ellipsis at the beginning of the breadcrumb, it is after the first element.
 
 **Before** we used `maxItems ` to specify how many items should be always displayed after the ellipsis button.

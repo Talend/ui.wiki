@@ -1,10 +1,11 @@
 # summary
 
-* [Form](#form): deprecated
+* [Form](#form): old forms deprecation
+* [i18n](#i18n): upgrade i18next
 
 # Form
 
-* PR: [#282 chore(TUI-364): deprecate react-jsonschema-form](https://github.com/Talend/ui/pull/2082)
+* PR: [#2082 chore(TUI-364): deprecate react-jsonschema-form](https://github.com/Talend/ui/pull/2082)
 
 `Old forms` use react-jsonSchema-form library from Mozilla. This lib is pulled and integrated in `@talend/react-forms`, even if it is not used anymore by most of the apps.
 
@@ -58,3 +59,39 @@ If you do that you will now have an error message displayed.
 You have 2 choices :
 * remove props.uiform, the old form will be rendered
 * migrate your schema to the UIForm schema shape
+
+# i18n
+
+* PR: [#2214 feat(i18n): Upgrade i18next](https://github.com/Talend/ui/pull/2214)
+
+We upgraded i18next from v9 to v15 !
+
+**Import change**
+
+HOC `translate` has been renamed `withI18nTranslate`.
+
+There is a codemod to change `translate()` import and usage
+```bash
+npx jcodeshift <talend_ui_path>/codemodes/i18next/from_9_to_15.js <your_app_src>
+```
+
+**HOC display name**
+
+HOC display name has changed from `Translate(myComp)` to `withI18nextTranslation(MyComp)`.  
+You will likely need to update your tests
+
+* snapshots: displayName has changed and inserted <I18n> component has been removed from component tree.
+* selectors: if you selected `Translate(MyComponent)` you now need to select `withI18nextTranslation(MyComponent)`
+* If you attach sub components to your main components (like List.Item for example) you need to pay attention to how you export them:
+
+https://react.i18next.com/latest/withtranslation-hoc#hoist-non-react-statics
+```javascript
+// Wrong, this will result in having to import `MyComponent.WrappedComponent.Item`
+MyComponent.Item = SomeOtherComponent;
+export default withTranslation()(MyComponent);
+
+// Correct, here you can import `MyComponent.Item`
+const TranslatedMyComponent = withTranslation()(MyComponent);
+TranslatedMyComponent.Item = SomeOtherComponent;
+export default TranslatedMyComponent;
+```

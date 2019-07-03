@@ -103,7 +103,7 @@ HOC `translate` has been renamed `withI18nTranslate`.
 
 There is a codemod to change `translate()` import and usage
 ```bash
-npx jcodeshift <talend_ui_path>/codemodes/i18next/from_9_to_15.js <your_app_src>
+npx jscodeshift <talend_ui_path>/codemodes/i18next/from_9_to_15.js <your_app_src>
 ```
 
 **HOC display name**

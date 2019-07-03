@@ -67,6 +67,20 @@ You have 2 choices :
 
 We upgraded i18next from v9 to v15 !
 
+**Make i18n available globally**
+
+There is a mode in react-i18n where it gets the i18n configuration from a global i18n configuration. To make it available when there is no context initialized, you need to set it in react-i18n.
+
+```javascript
+// i18n.js
+import i18n from 'i18next';
+import { initReactI18next } from 'react-i18next';
+
+i18n.use(initReactI18next).init(...);
+
+export i18n;
+```
+
 **Import change**
 
 HOC `translate` has been renamed `withI18nTranslate`.

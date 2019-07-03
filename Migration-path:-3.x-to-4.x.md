@@ -69,16 +69,32 @@ We upgraded i18next from v9 to v15 !
 
 **Make i18n available globally**
 
-There is a mode in react-i18n where it gets the i18n configuration from a global i18n configuration. To make it available when there is no context initialized, you need to set it in react-i18n.
+There is a mode in react-i18n where it gets the i18n configuration from a global i18n configuration. To make it available when there is no context initialized, you need to set it in react-i18n and remove the i18next provider.
 
-```javascript
+This is mandatory for datagrid for example that renders react components out of the main component tree. It cannot benefit the i18next provider.
+But if a provider is initialized in the app, it will only try to get i18n object from context, leaving the grid react components with `undefined` (even worse, it tries to destructure it, boom).
+
+```diff
 // i18n.js
 import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
++import { initReactI18next } from 'react-i18next';
 
-i18n.use(initReactI18next).init(...);
+-i18n.init(...);
++i18n.use(initReactI18next).init(...);
 
 export i18n;
+```
+
+```diff
+// App.js
+-import { I18nextProvider } from 'react-i18next';
+-import i18n from './i18n';
++import './i18n'; // needed to init the i18next configuration
+import App from './App';
+
+-<I18nextProvider i18n={i18n}>
+  <App />
+-</I18nextProvider>
 ```
 
 **Import change**

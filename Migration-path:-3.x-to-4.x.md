@@ -96,6 +96,19 @@ import App from './App';
   <App />
 -</I18nextProvider>
 ```
+**Don't use the hoc getTranslated**
+
+The getTranslated HOC decorates your component with one i18n provider. Now, The i18n provider is provided by your i18n config.
+
+```
+-import getTranslated from '@talend/react-components/lib/TranslateWrapper';
+
+...
+-	.directive('pureAppHeaderBar', ['reactDirective', reactDirective => reactDirective(
+-		getTranslated(AppHeaderBar, { i18n })
+-	)])
++       .directive('pureAppHeaderBar', ['reactDirective', reactDirective => reactDirective(AppHeaderBar)]);
+```
 
 **Import change**
 

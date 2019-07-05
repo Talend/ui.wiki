@@ -74,6 +74,8 @@ There is a mode in react-i18n where it gets the i18n configuration from a global
 This is mandatory for datagrid for example that renders react components out of the main component tree. It cannot benefit the i18next provider.
 But if a provider is initialized in the app, it will only try to get i18n object from context, leaving the grid react components with `undefined` (even worse, it tries to destructure it, boom).
 
+`Edit`: There is a fix to this issue in react-i18next@10.11.4, so you can choose to keep the context, and upgrade to this version
+
 ```diff
 // i18n.js
 import i18n from 'i18next';

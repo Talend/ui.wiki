@@ -13,7 +13,7 @@ There are two way to check your coding style and have your contribution merged.
 
 ### Variables
 
-In general, a variable name should indicate in a clear and short words what it contains. This implies to be readable and understandable in correct english the data without necessarily reading all the code.  
+In general, a variable name should indicate in a clear and short word (or group of words) what it contains. This implies to be readable and understandable in correct english the data without necessarily reading all the code.  
 
 **Bad**
 ```javascript

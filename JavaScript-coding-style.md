@@ -1,8 +1,108 @@
 # JavaScript coding style
 
+* [Naming](#naming)
+* [Function declaration](#function-declaration)
+* [Object creation](#object-creation)
+* [Ternary](#ternary-operation)
+
 There are two way to check your coding style and have your contribution merged.
 * ESLINT your code change shouldn't add any new warning/error
 * Peers reviews
+
+## Naming
+
+### Variables
+
+In general, a variable name should indicate in a clear and short words what it contains. This implies to be readable and understandable in correct english the data without necessarily reading all the code.  
+
+**Bad**
+```javascript
+// this is not explicit enough. Code below using d var won't be that understandable.
+const d = [dataset1, dataset2];
+```
+
+**Good**
+```javascript
+const datasets = [dataset1, dataset2];
+```
+
+You will have cases where you need to have multiple variables containing the same type of elements. Depending on the case, add a qualifier or a context to the main word.
+
+**Bad**
+```javascript
+// this is not good english
+const datasetsFiltered = [dataset3, dataset6];
+
+// this one neither, the main word is the context
+const datasetsMyPicker = [dataset3, dataset6];
+```
+
+**Good**
+```javascript
+// this is english readable
+const filteredDatasets = [dataset3, dataset6];
+
+// the main word is datasets with a context before
+const myPickerDatasets = [dataset3, dataset6];
+```
+
+### Functions
+
+In general, the function should indicate what it does. It should be short if possible, beginning with a non-conjugated verb and followed by a qualifying phrase or word.  
+
+**Bad**
+```javascript
+// this is not precise enough, we don't need to look at the implementation to know how it is filtered
+function filter(datasets) {}
+
+// the verb is conjugated which doesn't indicate an action
+function filtered(datasets) {}
+```
+
+**Good**
+```javascript
+function filterByName(datasets) {}
+```
+
+But the wording can vary depending on the usage.
+
+#### Callback
+
+Component or function callbacks must begin with `on` followed by the non-conjugated verb.
+
+**Bad**
+```javascript
+<MyComponent submit={() => {}} />
+```
+
+**Good**
+```javascript
+<MyComponent onSubmit={() => {}} />
+```
+
+#### Predicate
+
+The goal of the predicate naming is to make the usage code more english readable.
+
+**Bad**
+```javascript
+const checkDatasetIsDraft = dataset => {}
+
+// this is bad because the usage is not readable
+if (checkDatasetIsDraft(dataset)) {}
+
+const filteredDatasets = datasets.filter(checkDatasetIsDraft);
+```
+
+**Good**
+```javascript
+const isDraft = dataset => {}
+
+// those are readable
+if (isDraft(dataset)) {}
+
+const filteredDatasets = datasets.filter(isDraft);
+```
 
 ## Function declaration
 

@@ -108,14 +108,6 @@ const filteredDatasets = datasets.filter(isDraft);
 
 ## Function declaration
 
-### Inner function
-**Rule**
-Avoid inner function creation, i.e. a function inside another function and having it called. Try to have your function created as close as possible to the Global Execution Context. 
-
-**Why**
-* Performance (https://jsfiddle.net/cateland/vdekrwrL/)
-* For complex functions, they are hidden and can't be extracted to be tested.
-
 ### Lambda aka Arrow function
 
 **Rule**
@@ -154,14 +146,6 @@ Avoid as much as possible non-pure function.
 
 **Why**
 It's harder to test, and less predictable in it's computation result.
-
-## Object creation
-
-**Rule**
-For most object creation try avoiding the use of a constructor. Use object literal instead.
-
-**Why**
-Performance (https://jsfiddle.net/cateland/mdp7krLz/8/)
 
 ## Ternary operation
 

@@ -66,7 +66,7 @@ function filterByName(datasets) {}
 
 But the wording can vary depending on the usage.
 
-#### Callback
+### Callback functions
 
 Component or function callbacks must begin with `on` followed by the non-conjugated verb.
 
@@ -80,7 +80,7 @@ Component or function callbacks must begin with `on` followed by the non-conjuga
 <MyComponent onSubmit={() => {}} />
 ```
 
-#### Predicate
+### Predicate functions
 
 The goal of the predicate naming is to make the usage code more english readable.
 

@@ -52,16 +52,18 @@ In general, the function should indicate what it does. It should be short if pos
 
 **Bad**
 ```javascript
-// this is not precise enough, we don't need to look at the implementation to know how it is filtered
+// this is not precise enough, we don't need to look at the implementation to know how it is filtered/transformed
 function filter(datasets) {}
+function transform(datasets) {}
 
 // the verb is conjugated which doesn't indicate an action
-function filtered(datasets) {}
+function filteredByName(datasets) {}
 ```
 
 **Good**
 ```javascript
 function filterByName(datasets) {}
+function setModificationDate(datasets) {}
 ```
 
 But the wording can vary depending on the usage.

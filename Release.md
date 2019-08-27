@@ -17,7 +17,7 @@ Before you start, this tutorial is not compatible with Windows. Make sure to exe
 ```
 > git pull origin master
 > yarn
-> yarn test:cov
+> yarn test
 ```
 
 ## Update component-objects version

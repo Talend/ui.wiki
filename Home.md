@@ -9,10 +9,14 @@ Welcome to the Talend UI wiki!
 5. [Translations (I18N)](https://github.com/Talend/ui/wiki/Translations-(i18n))
 
 ## Migration path
+### Major version
 * [Migrate from 1.x to 2.x](https://github.com/Talend/ui/wiki/Migration-path-:-1.x-to-2.x)
 * [Migrate from 2.x to 3.x](https://github.com/Talend/ui/wiki/Migration-path-:-2.x-to-3.x)
 * [Migrate from 3.x to 4.x](https://github.com/Talend/ui/wiki/Migration-path:-3.x-to-4.x)
 * [Migrate from 4.x to 5.x](https://github.com/Talend/ui/wiki/Migration-path:-4.x-to-5.x)
+
+### Components
+* [Migration from List to ListComposition](https://github.com/Talend/ui/wiki/Migration-guide:-List-to-ListComposition)
 
 ## Coding style
 

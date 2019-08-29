@@ -314,7 +314,7 @@ export default connect(
 )(PreparationList);
 ```
 
-3. Now your actions dispatchers will are in the custom list component props, injected by redux
+3. Now your actions dispatcher are in the custom list component props, injected by redux
 4. Each kind of actions (title, left, items, edit/cancel) must be added in their right places, in jsx.
 
 ## left: the toolbar actions

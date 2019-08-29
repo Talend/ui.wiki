@@ -348,8 +348,10 @@ The toolbar is a place where you can add the provided controls (sort, filter, ..
 	"actionCreator": "add:preparation:open"
 },
 ```
-3. Those are props, to give to the action component. You just
+3. Those are props, to give to the action component. Just use the Action component
 ```jsx
+import { Action } from '@talend/react-components/lib/Actions';
+
 <List.Manager id="preparations" collection={collectionWithActions}>
 	<List.Toolbar>
 		<Action

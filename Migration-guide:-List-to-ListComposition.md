@@ -241,10 +241,59 @@ For sort/filter/displayMode, use the new List toolbar api
 If you don't need to store them (most of the time you don't), let them uncontrolled, like the example above. It just works.  
 
 ## Custom filter function
-TODO
+
+If you want to manage a custom filter function for some columns, you have to switch to controlled mode. But using the `useCollectionFilter` hook, you can still have the default filter for the columns you don't override.
+
+```jsx
+const filterFunctions = {
+	quality: (qualityValue, filterValue) => {
+		/* ... */
+	}, // custom filter function for "quality" column
+};
+const { filteredCollection, textFilter, setTextFilter } = useCollectionFilter(
+	collection,
+	'', // initialTextFilter
+	filterFunctions, // override filter for "quality" column, leaving the default for the other columns
+);
+
+<List.Manager id="preparations" collection={filteredCollection}>
+	<List.Toolbar>
+		<List.TextFilter value={textFilter} onChange={(event, value) => setTextFilter(value)} />
+	</List.Toolbar>
+</List.Manager>;
+```
 
 ## Custom sort function
-TODO
+
+Same as filter, you can override the default sort function for the columns you want, leaving the default sort function for the rest. For that you have to switch to controlled mode using `useCollectionSort`.
+
+```jsx
+const sortFunctions = {
+	quality: (a, b) => {
+		/* ... */
+	}, // custom sort function for "quality" column
+};
+const { sortedCollection, sortParams, setSortParams } = useCollectionSort(
+	collection,
+	{}, // initialSortParams
+	sortFunctions, // override sort for "quality" column, leaving the default for the other columns
+);
+
+<List.Manager id="preparations" collection={filteredCollection}>
+	<List.Toolbar>
+		<List.SortBy value={sortParams} onChange={(event, value) => setSortParams(value)} />
+	</List.Toolbar>
+	<List.VList
+		sortBy={sortParams.sortBy}
+		sortDirection={sortParams.isDescending ? 'DESC' : 'ASC'}
+		sort={({ sortBy, sortDirection }) =>
+			setSortParams({ sortBy, isDescending: sortDirection === 'DESC' })
+		}
+	>
+		{/* ... */}
+	</List.VList>
+</List.Manager>;
+```
 
 # 6. Selection
 

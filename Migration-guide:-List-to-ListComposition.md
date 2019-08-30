@@ -387,7 +387,7 @@ The toolbar is a place where you can add the provided controls (sort, filter, ..
 	],
 }
 ```
-2. Identify them in the `actions` defintions part of cmf settings. You can remove those settings if they are used only in the list.
+2. Identify them in the `actions` definitions part of cmf settings. You can remove those settings if they are used only in the list.
 ```json
 "preparation:add:open": {
 	"id": "preparation:add:open",

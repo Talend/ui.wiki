@@ -269,7 +269,7 @@ Same as filter, you can override the default sort function for the columns you w
 
 ```jsx
 const sortFunctions = {
-	quality: (a, b) => {
+	quality: ({ sortBy, isDescending }) => (a, b) => {
 		/* ... */
 	}, // custom sort function for "quality" column
 };

@@ -128,21 +128,23 @@ export default connect(
 # 3. didMountActionCreator / collectionId
 
 If you use `didMountActionCreator` to fetch your collection and `collectionId` to inject them back, let's handle that.
-As a matter of fact, instead of registering all the actions that will be only use in your list component, import them
+As a matter of fact, instead of registering all the actions that will be only use in your list component, import them.
 
 To fetch on component mount, use `useEffect` hook.
 
 ```javascript
-// actions
+// action creators file
 export default {
-	fetchPreparations, // action creator
+	fetchPreparations,
 };
 
-// connect
+// connect file
 import actions from './preparation.actions';
-const mapDispatchToProps = actions;
+const mapDispatchToProps = {
+	fetchPreparations: actions.fetchPreparations,
+};
 
-// Custom list component
+// Custom list component file
 export default function PreparationList(props) {
 	useEffect(() => {
 		props.fetchPreparations();

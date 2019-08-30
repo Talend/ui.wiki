@@ -38,7 +38,7 @@ If you use the `HomeListView` component, we need to inject the custom composed
 ```jsx
 import React from 'react';
 import HomeListView from '@talend/react-containers/lib/HomeListView';
-import PreparationList from '../PreparationList.component';
+import PreparationList from '../PreparationList.connect';
 
 export default function PreparationHomeListView(props) {
 	return (

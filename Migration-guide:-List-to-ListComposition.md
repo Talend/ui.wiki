@@ -307,6 +307,7 @@ We have a new hook to manage selection
 import { hooks } from '@talend/react-components/lib/List/ListComposition';
 
 const {
+	selectedIds,
 	isSelected,
 	onToggleAll,
 	onToggleItem,

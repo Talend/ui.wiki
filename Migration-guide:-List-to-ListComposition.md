@@ -323,6 +323,8 @@ const {
 </List.Manager>
 ```
 
+If you have different sets of actions for selection/no-selection, you can condition your Actions components based on selectedIds variable.
+
 # 7. Actions
 
 In your cmf settings, the list actions contain 
@@ -522,4 +524,30 @@ const collectionWithActions = hooks.useCollectionActions(collection, item =>
 ```
 
 ## editSubmit/editCancel: title cell name edition
-TODO
+
+Those 2 actions refer to action creators
+
+1. You can deregister them from registry
+2. Inject them via redux mapDispatchToProps
+
+```javascript
+import item from 'path/to/actions/item';
+
+const mapDispatchToProps = {
+	cancelRename: item.cancelRename,
+	submitRename: item.rename,
+};
+```
+
+3. Add them in title cell columnData
+
+```jsx
+<List.VList.Title
+	dataKey="name"
+	label={headerLabels.name}
+	columnData={rowData => ({
+		onEditCancel: cancelRename,
+		onEditSubmit: submitRename,
+	})}
+/>
+```

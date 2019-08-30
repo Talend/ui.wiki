@@ -193,7 +193,8 @@ VirtualizedList has now a better api to use the different cell types.
 </List.Manager>
 ```
 
-For old `titleProps` settings, set them directly as Title cell `columnData` props. Notice that you don't need the key prop anymore, it was used to identify the title column. Now it's identified by the use of List.VList.Title
+For old `titleProps` settings, set them directly as Title cell `columnData` props. Notice that you don't need the key prop anymore, it was used to identify the title column. Now it's identified by the use of `List.VList.Title`.  
+
 If you need to set columns data depending on the item, you can pass a function as columnData.
 
 ```jsx

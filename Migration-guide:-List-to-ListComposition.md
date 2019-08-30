@@ -83,7 +83,7 @@ cmf.bootstrap({
 }
 ```
 
-If you don't use HomeListView, it's even easier, you apply the process to the List component in settings, using the composed one instead.
+If you don't use HomeListView, it's even easier, you have to register and refer to the new composed List instead of the List container in your cmf settings.
 
 # 2. List composition starter
 

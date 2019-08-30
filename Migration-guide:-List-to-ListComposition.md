@@ -14,6 +14,7 @@
 	- [title: the title cell click callback](#title-the-title-cell-click-callback)
 	- [items: the actions in title cell that appear on hover](#items-the-actions-in-title-cell-that-appear-on-hover)
 	- [editSubmit/editCancel: title cell name edition](#editsubmiteditcancel-title-cell-name-edition)
+- [8. Clean](#8-clean)
 
 # 0. Pre-requisite
 
@@ -553,3 +554,8 @@ const mapDispatchToProps = {
 	})}
 />
 ```
+
+# 8. Clean
+
+Finally, you can remove your old List or HomeListView cmf settings.
+

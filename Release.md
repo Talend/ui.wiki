@@ -59,14 +59,6 @@ Then update the release page (https://github.com/Talend/ui/releases) :
 * add the changelog from last release to this release : `yarn run changelog`
 * add the breaking changes in the release note, don't forget to change the breaking change log to add the version
 
-## Publish nexus artifacts
-
-It is important to trigger that just after the npm packages release.
-
-1. Go to https://ci-common.datapwn.com/
-2. https://ci-common.datapwn.com/job/talend-ui_talend_ui_component_objects_master/ : Launch the job, that will build and publish the component-objects from master.
-
-
 ## i18n
 
 After release, go to [Jenkins Doc > i18n-product](https://jenkins-doc.datapwn.com/job/i18n-product/job/master/)

@@ -2,12 +2,12 @@
 
 You must have the access right on NPM and be github administrator
 
-* jmfrancois
-* jsomsanith
-* frassiner
-* sromain
+- jmfrancois
+- jsomsanith
+- sromain
 
 # Warning
+
 Before you start, this tutorial is not compatible with Windows. Make sure to execute it on another OS.
 
 # How to
@@ -34,12 +34,13 @@ npm run publish
 
 Running this with `npm` and not `yarn` is important, this will ensure your configured npm user will be used for the publish.
 
-Lerna will 
-* modify the package.json files' versions
-* commit the version change
-* tag the git repo
-* publish on npm
-* push the commits
+Lerna will
+
+- modify the package.json files' versions
+- commit the version change
+- tag the git repo
+- publish on npm
+- push the commits
 
 ## Publish showcase to surge
 
@@ -48,16 +49,18 @@ yarn run publish-storybook
 ```
 
 This will
-* execute all the steps in the script .travis/after_success_static.sh to create the full storybook static website
-* publish the storybook on surge. For this step, some extra information will be requested.
-![Surge command](./images/release-surge.png)
-Keep the generated name for the release page.
+
+- execute all the steps in the script .travis/after_success_static.sh to create the full storybook static website
+- publish the storybook on surge. For this step, some extra information will be requested.
+  ![Surge command](./images/release-surge.png)
+  Keep the generated name for the release page.
 
 Then update the release page (https://github.com/Talend/ui/releases) :
-* update the release name with the Surge generated name
-* add the link to the surge url
-* add the changelog from last release to this release : `yarn run changelog`
-* add the breaking changes in the release note, don't forget to change the breaking change log to add the version
+
+- update the release name with the Surge generated name
+- add the link to the surge url
+- add the changelog from last release to this release : `yarn run changelog`
+- add the breaking changes in the release note, don't forget to change the breaking change log to add the version
 
 ## i18n
 

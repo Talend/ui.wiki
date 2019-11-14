@@ -26,21 +26,53 @@ A better and less costly solution would be to base the implementation on an exis
 
 ## a.	Candidates
 
-*Github criteria*
+### Github criteria
 
 | |Github stars|Maintained|Contributors|Issues|
 |---|---|---|---|---|
 |Formik|19.1k|By @jaredpalmer|268|376|
 |React-hook-forms|4.2k|By @bluebill1049|38|1|
 
-*Bundle criteria*
+### Bundle criteria
 
 | |Weekly dl|Size|Dependencies|
 |---|---|---|---|
 |Formik|307k|12.6kB|9|
 |React-hook-forms|30k|5.2kB|0|
 
+### Formik
+
+Formik was created by @jaredpalmer who is very active in the frontend community. The library is very popular and well maintained. It has tons of contributors and more than 19k stars.
+
+### React-hook-form
+
+React-hook-form is quite young, it was created in march 2019 by @bluebill1049, but has risen quite fast, having now more than 4k stars. It is a very light library, with no dependencies. It has a documentation for advanced cases such as custom widget, accessibility, or wizard.
+
 ## b.	Scenarios
+
+The goal is to compare the developer experience and the possibilities between the 2 libraries and our current implementation. We will focus on the component part, as we don’t want to break the api for schema part.
+
+Basis
+
+| Scenario | Story |
+|---|---|
+|B1|as a developer, I want to create a simple form with email and password, with submit function|
+|B2|as a developer, I want to add a custom widget|
+
+Validation
+
+| Scenario | Story |
+|---|---|
+|V1|as a developer, I want to validate the email pattern and password requirement|
+|V2|as a developer, I want to async validate the email, checking it’s availability|
+|V3|as a developer, I want to do a complex validation, with values dependencies|
+
+Advanced
+
+| Scenario | Story |
+|---|---|
+|A1|as a developer, I want to set a field required depending on another value|
+|A2|as a developer, I want to show/hide a new field depending on another value|
 
 # 3.	Tests
 ## a.	Scenario B1: simple form

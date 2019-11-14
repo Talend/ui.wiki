@@ -28,3 +28,7 @@ Welcome to the Talend UI wiki!
 ## FAQ
 
 1. [Where the styles goes ?](https://github.com/Talend/ui/wiki/Where-the-styles-goes%3F)
+
+## Studies / PoC
+
+* [UIForm V3](https://github.com/Talend/ui/wiki/UIForm-V3)

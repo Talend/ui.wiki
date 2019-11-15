@@ -80,7 +80,7 @@ Advanced
 
 ## a. Scenario B1: simple form
 
-![Simple form](../images/poc/uiform-v3/scenario-B1.png)
+![Simple form](./images/poc/uiform-v3/scenario-B1.png)
 
 ### Schema
 
@@ -123,9 +123,11 @@ import { UIForm } from "@talend/react-forms/lib/UIForm";
 import data from "./schema.json";
 
 function ExampleForm() {
-  return (
-    <UIForm data={data} onSubmit={(event, values) => console.log(values)} />
-  );
+  const onSubmit = (event, data) => {
+    console.log(data);
+  };
+
+  return <UIForm data={data} onSubmit={onSubmit} />;
 }
 ```
 
@@ -142,12 +144,14 @@ import React from "react";
 import { Formik, Form, Field } from "formik";
 
 function ExampleForm() {
+  const onSubmit = data => {
+    console.log(data);
+  };
+
   return (
     <Formik
       initialValues={{ user: { email: "aze@aze.com" } }}
-      onSubmit={data => {
-        console.log(data);
-      }}
+      onSubmit={onSubmit}
     >
       {args => {
         const { isSubmitting } = args;
@@ -155,9 +159,15 @@ function ExampleForm() {
         return (
           <Form>
             <div className="form-group">
-            <label>
-            <Field type="email" name="user.email" />
-            <Field type="password" name="password" />
+              <label htmlFor="email">Email</label>
+              <Field id="email" type="email" name="user.email" />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email">Password</label>
+              <Field id="password" type="password" name="password" />
+            </div>
+
             <button type="submit" disabled={isSubmitting}>
               Submit
             </button>
@@ -169,7 +179,7 @@ function ExampleForm() {
 }
 ```
 
-Formik offers to write javascript instead of json. Each form and field components comme from
+Formik offers to write javascript instead of json. Each form and field components come from the library.
 
 Compared to the schema
 
@@ -180,17 +190,269 @@ There are some extra features to manage some status. In the example above, the `
 
 ### React-hook-form
 
+```javascript
+import React from "react";
+import useForm from "react-hook-form";
+
+function App() {
+  const { register, handleSubmit } = useForm();
+
+  const onSubmit = data => {
+    console.log(data);
+  };
+
+  return (
+    <form onSubmit={onSubmit} noValidate>
+      <div className="form-group">
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="user.email"
+          defaultValue="aze@aze.com"
+          ref={register}
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="email">Password</label>
+        <input id="password" type="password" name="password" ref={register} />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default App;
+```
+
+React-hook-form uses native elements (form, input, ...), allowing to write classical html/jsx, but wiring elements to the form system via ref and functions from the hook.
+
 ### Wrap up
+
+| Lib             | Summary                                     | Jimmy's opinion                                             | Jean Michel's opinion |
+| --------------- | ------------------------------------------- | ----------------------------------------------------------- | --------------------- |
+| UIForm          | Almost no js code, simple json description. |                                                             |                       |
+| Formik          | Components from the lib.                    |                                                             |                       |
+| React-hook-form | Native elements to wire with hook.          | ✅This is clearly an advantage to stay with native elements |                       |
 
 ## b. Scenario B2: Custom widget
 
-![KeyValue widget within form](../images/poc/uiform-v3/scenario-B2.png)
+![KeyValue widget within form](./images/poc/uiform-v3/scenario-B2.png)
 
 ### Schema
 
+```diff
+{
+  "jsonSchema": {
+    "type": "object",
+    "properties": {
+      "user": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          }
+        }
+      },
+      "password": { "type": "string" },
++      "extraField": {
++        "type": "object",
++        "properties": {
++          "key": {
++            "type": "string"
++          },
++          "value": {
++            "type": "string"
++          }
++        }
++      }
++    }
++  },
+  "uiSchema": [
+    {
+      "key": "user.email",
+      "title": "Email"
+    },
+    {
+      "key": "password",
+      "title": "Password"
+    },
++    {
++      "key": "extraField",
++      "title": "Extra field",
++      "items": [
++        {
++          "key": "extraField.key",
++          "title": "Key"
++        },
++        {
++          "key": "extraField.value",
++          "title": "Private value",
++          "type": "password"
++        }
++      ],
++      "widget": "keyValue"
++    }
+  ],
+  "properties": {
+    "user": {
+      "email": "aze@aze.com"
+    }
+  }
+}
+```
+
+```diff
+import { UIForm } from '@talend/react-forms/lib/UIForm';
+import data from './schema.json';
++import KeyValue from './KeyValue.component';
+
+function ExampleForm() {
+  const onSubmit = (event, data) => {
+    console.log(data);
+  };
+
++   const widgets = {
++    keyValue: KeyValue,
++   };
+
+  return (
+    <UIForm
+      data={data}
+      onSubmit={onSubmit}
++      widgets={widgets}
+    />
+  );
+}
+```
+
+UIForm comes with a set of widgets, loaded by default. This allows to not pass the widgets everytime, but makes the bundle heavier even if you don't use them.
+
+The widget configuration is still in the json schema. We have to know describe the widget value format, and describe the widget inputs, sometimes having heavy nestings in term of level and quantity.
+
 ### Formik
 
+```javascript
+import { Field } from "formik";
+
+function KeyValue({ field }, id, label, keyProps, valueProps) {
+  const { name } = field;
+  const { label: keyLabel, ...restKeyProps } = keyProps;
+  const { label: valueLabel, ...restValueProps } = valueProps;
+  const keyName = `${name}.key`;
+  const valueName = `${name}.value`;
+  const keyId = `${id}.key`;
+  const valueId = `${id}.value`;
+  return (
+    <fieldset>
+      <legend>{label}</legend>
+      <div className="form-group">
+        <label htmlFor={keyId}>{keyLabel}</label>
+        <Field id={keyId} type="text" name={keyName} {...restKeyProps} />
+      </div>
+      <div className="form-group">
+        <label htmlFor="email">{valueLabel}</label>
+        <Field
+          id={valueId}
+          type="text"
+          name={`${name}.key`}
+          {...restValueProps}
+        />
+      </div>
+    </fieldset>
+  );
+}
+```
+
+The widget use the same `Field` component from Formik for its inputs.
+
+```diff
+import React from 'react';
+import { Formik, Form, Field } from 'formik';
+import KeyValue from './KeyValue.component';
+
+function ExampleForm() {
+  const onSubmit = data => {
+    console.log(data);
+  };
+
+  return (
+    <Formik
+      initialValues={{ user: { email: "aze@aze.com" } }}
+      onSubmit={onSubmit}
+    >
+      {args => {
+        const { isSubmitting } = args;
+
+        return (
+          <Form>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <Field id="email" type="email" name="user.email" />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email">Password</label>
+              <Field id="password" type="password" name="password" />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email">Extra field</label>
+              <Field id="password" type="password" name="password" />
+            </div>
+
++            <Field
++              id="extra-field"
++              name="keyValue"
++              component={KeyValue}
++              label="Extra field"
++              keyProps={{ label: 'Key' }}
++              valueProps={{ label: 'Private value', type: 'password' }}
++            />
+
+            <button type="submit" disabled={isSubmitting}>
+              Submit
+            </button>
+          </Form>
+        );
+      }}
+    </Formik>
+  );
+}
+```
+
+We use the `Field` component, passing the component to render as `component` props and name that the widget will manage. The rest of props are just passed to the widget.
+
 ### React-hook-form
+
+```javascript
+import React from "react";
+
+export default function KeyValue({ id, name, register, keyProps, valueProps }) {
+  const { label: keyLabel, ...restKeyProps } = keyProps;
+  const { label: valueLabel, ...restValueProps } = valueProps;
+  const keyName = `${name}.key`;
+  const valueName = `${name}.value`;
+  const keyId = `${id}.key`;
+  const valueId = `${id}.value`;
+
+  return (
+    <fieldset>
+      <legend>{label}</legend>
+      <div className="form-group">
+        <label htmlFor={keyId}>{keyLabel}</label>
+        <input id={keyId} type="text" name={`${name}.key`} ref={register} />
+      </div>
+      <div className="form-group">
+        <label htmlFor="email">{valueLabel}</label>
+        <input type="text" name={`${name}.value`} ref={register} />
+      </div>
+    </fieldset>
+  );
+}
+```
 
 ### Wrap up
 

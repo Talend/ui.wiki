@@ -231,11 +231,15 @@ React-hook-form uses native elements (form, input, ...), allowing to write class
 
 ### Wrap up
 
-| Lib             | Summary                                     | Jimmy's opinion                                             | Jean Michel's opinion | Eligible |
-| --------------- | ------------------------------------------- | ----------------------------------------------------------- | --------------------- | -------- |
-| UIForm          | Almost no js code, simple json description. |                                                             |                       | ✅       |
-| Formik          | Components from the lib.                    |                                                             |                       | ✅       |
-| React-hook-form | Native elements to wire with hook.          | ✅This is clearly an advantage to stay with native elements |                       | ✅       |
+| Lib             | Summary                                     | Eligible |
+| --------------- | ------------------------------------------- | -------- |
+| UIForm          | Almost no js code, simple json description. | ✅       |
+| Formik          | Components from the lib.                    | ✅       |
+| React-hook-form | Native elements to wire with hook.          | ✅       |
+
+My opinion:
+
+- React-hook-form: ✅This is clearly an advantage to stay with native elements
 
 ## b. Scenario B2: Custom widget
 
@@ -529,19 +533,257 @@ In the form, we use the component directly in jsx, passing the `register/unregis
 
 ### Wrap up
 
-| Lib             | Summary                                                                                                                                  | Jimmy's opinion                                            | Jean Michel's opinion | Eligible |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------- | -------- |
-| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | This solution is still needed for backend control via json |                       | ✅       |
-| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅ More control to the dev and able to tree shake          |                       | ✅       |
-| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅ More control to the dev and able to tree shake          |                       | ✅       |
+| Lib             | Summary                                                                                                                                  | Eligible |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- |
+| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅       |
+| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅       |
+| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅       |
+
+My opinion
+
+- UIForm: This solution is still needed for backend control via json
+- other solutions: ✅ More control to the dev and able to tree shake
 
 ## c. Scenario V1: simple validation
 
+![Simple validation](./images/poc/uiform-v3/scenario-V1.png)
+
+Let's try to add simple validations. By simple, we mean on single fields, with common basic use cases.
+
+- email is required and must have the right pattern
+- password is required
+
 ### UIForm
+
+```diff
+{
+  "jsonSchema": {
+    "type": "object",
+    "title": "Comment",
+    "properties": {
+      "email": {
+        "type": "string",
++        "pattern": "^\\S+@\\S+$"
+      },
+      "password": {
++        "type": "string"
+      }
+    },
+    "required": ["email", "password"]
+  },
+  "uiSchema": [
+    {
+      "key": "email",
+      "title": "Email",
++      "validationMessage": "Please enter a valid email address, e.g. user@email.com"
+    },
+    {
+      "key": "password",
+      "title": "Password",
+      "type": "password"
+    }
+  ],
+  "properties": {}
+}
+```
+
+Once again, UIForm comes with a bunch of default features.
+
+- to set a field a required, you just have to gather them in a `required` array.
+- to validate a pattern, you just have to pass the pattern in the json schema.
+
+There is still a limitation, as you can't pass a custom message for a specific validation. For the email, we customize the validation message, but it will display for the required AND the pattern errors.
+
+If you need to do simple custom validations (not covered by the json schema), you can pass a `customValidation` prop to UIForm
+
+````diff
+```diff
+import { UIForm } from '@talend/react-forms/lib/UIForm';
+import data from './schema.json';
+
+function ExampleForm() {
+  const onSubmit = (event, data) => {
+    console.log(data);
+  };
+
++  function validate(schema, value, allValues) {
++    if (schema.key === "password" && value === "lol") {
++      return "Password must not be lol";
++    }
++  }
+
+  return (
+    <UIForm
+      data={data}
+      onSubmit={onSubmit}
++      customValidation={validate}
+    />
+  );
+}
+````
+
+Validation is done
+
+- for the field when user finishes to edit (blur)
+- for the entire form (each individual check) on submit
 
 ### Formik
 
+```diff
+import React from "react";
+import { Formik, Form, Field } from "formik";
+
++function validateEmail(value) {
++  if (!value) {
++    return "The email is required";
++  } else if (!/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
++    return "Invalid email address";
++  }
++}
+
++function validatePassword(value) {
++  if (!value) {
++    return "The password is required";
++  }
++}
+
+function ExampleForm() {
+  const onSubmit = data => {
+    console.log(data);
+  };
+
+  return (
+    <Formik
+      initialValues={{ user: { email: "aze@aze.com" } }}
+      onSubmit={onSubmit}
++      validateOnChange={false} // this will trigger validation on blur only
+    >
+      {args => {
+-        const { isSubmitting } = args;
++        const { errors, isSubmitting } = args;
+
+        return (
+          <Form>
+            <div className="form-group">
+              <label htmlFor="email">Email</label>
+              <Field
+                id="email"
+                type="email"
+                name="email"
++                aria-describedby="email-errors"
++                aria-invalid={errors['email']}
+              />
++              <Field id="email" type="email" name="email" validate={validateEmail} required />
++              <ErrorMessage name="email" component="div" id="email-errors" />
+            </div>
+
+            <div className="form-group">
+              <label htmlFor="email">Password</label>
+              <Field
+                id="password"
+                type="password"
+                name="password"
++                aria-describedby="password-errors"
++                aria-invalid={errors['password']}
+              />
++              <Field id="password" type="password" name="password" validate={validatePassword} required />
++              <ErrorMessage name="password" component="div" id="password-errors" />
+            </div>
+
+            <button type="submit" disabled={isSubmitting}>
+              Submit
+            </button>
+          </Form>
+        );
+      }}
+    </Formik>
+  );
+}
+```
+
+In Formik, you have to implement the validations functions, returning the error message. It has the advantage to give full control to the dev and we're going to see that it's a game changer in more complex validations.
+
+But we can imagine exposing a set of validation functions for common simple checks.
+
+Validation is done
+
+- for the field when user on blur
+- for the entire form (each individual check) on submit
+
 ### React-hook-form
+
+```diff
+import React from "react";
+import useForm from "react-hook-form";
+
++function validateEmailPattern(value) {
++  return (
++    value && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)
++  ) || "Invalid email address";
++}
+
+function App() {
+-  const { register, handleSubmit } = useForm();
++  const { errors, register, handleSubmit } = useForm({ mode: "onBlur" }); // validation on blur
+
+  const onSubmit = data => {
+    console.log(data);
+  };
+
+  return (
+    <form onSubmit={onSubmit} noValidate>
+      <div className="form-group">
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="email"
+-          ref={register}
++          ref={register({ required: true, validate: validateEmailPattern })}
++          aria-describedby="email-errors"
++          aria-invalid={errors['email']}
++          required
+        />
++        <div id="email-errors">{errors['email']}</div>
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="email">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+-          ref={register}
++          ref={register({ required: true, validate: validateEmailPattern })}
++          aria-describedby="password-errors"
++          aria-invalid={errors['password']}
++          required
+        />
++        <div id="password-errors">{errors['password']}</div>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default App;
+```
+
+React-hook-form waits for validation
+
+Validation is done
+
+- for the field when user on blur
+- for the entire form (each individual check) on submit
+
+### Wrap up
+
+| Lib             | Summary                                                                                         | Eligible |
+| --------------- | ----------------------------------------------------------------------------------------------- | -------- |
+| UIForm          | Configuration in json. If a use case is not covered, we can implement `props.customValidation`. | ✅       |
+| Formik          | We lust implement each validation in js, and set the functions on the fields.                   | ✅       |
+| React-hook-form | Native elements to wire with hook.                                                              | ✅       |
 
 ## d. Scenario V2: async validation
 
@@ -551,18 +793,45 @@ In the form, we use the component directly in jsx, passing the `register/unregis
 
 ### React-hook-form
 
+### Wrap up
+
 ## e. Scenario V3: complex validation
+
+### UIForm
+
+### Formik
+
+### React-hook-form
+
+### Wrap up
 
 ## f. Scenario A1: conditional require
 
+### UIForm
+
+### Formik
+
+### React-hook-form
+
+### Wrap up
+
 ## g. Scenario A2: conditional rendering
+
+### UIForm
+
+### Formik
+
+### React-hook-form
+
+### Wrap up
 
 ## h. Result
 
-|               | UIForms                                | Formik | React-hook-form |
-| ------------- | -------------------------------------- | ------ | --------------- |
-| Simple forms  | ✅                                     | ✅     | ✅              |
-| Custom widget | ❌ for FE only, ✅ for backend control | ✅     | ✅              |
-|               | ❌                                     | ❌     | ❌              |
+|                   | UIForms                                       | Formik | React-hook-form |
+| ----------------- | --------------------------------------------- | ------ | --------------- |
+| Simple forms      | ✅                                            | ✅     | ✅              |
+| Custom widget     | ❌ for FE only, ✅ for backend control        | ✅     | ✅              |
+| Simple validation | ✅ (with the unique error message limitation) | ✅     | ✅              |
+|                   | ❌                                            | ❌     | ❌              |
 
 # 4. Json Schema to lib

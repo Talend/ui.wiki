@@ -231,11 +231,11 @@ React-hook-form uses native elements (form, input, ...), allowing to write class
 
 ### Wrap up
 
-| Lib             | Summary                                     | Jimmy's opinion                                             | Jean Michel's opinion |
-| --------------- | ------------------------------------------- | ----------------------------------------------------------- | --------------------- |
-| UIForm          | Almost no js code, simple json description. |                                                             |                       |
-| Formik          | Components from the lib.                    |                                                             |                       |
-| React-hook-form | Native elements to wire with hook.          | ✅This is clearly an advantage to stay with native elements |                       |
+| Lib             | Summary                                     | Jimmy's opinion                                             | Jean Michel's opinion | Eligible |
+| --------------- | ------------------------------------------- | ----------------------------------------------------------- | --------------------- | -------- |
+| UIForm          | Almost no js code, simple json description. |                                                             |                       | ✅       |
+| Formik          | Components from the lib.                    |                                                             |                       | ✅       |
+| React-hook-form | Native elements to wire with hook.          | ✅This is clearly an advantage to stay with native elements |                       | ✅       |
 
 ## b. Scenario B2: Custom widget
 
@@ -428,42 +428,141 @@ We use the `Field` component, passing the component to render as `component` pro
 ### React-hook-form
 
 ```javascript
-import React from "react";
+import { useEffect } from "react";
 
-export default function KeyValue({ id, name, register, keyProps, valueProps }) {
+function KeyValue({
+  id,
+  label,
+  name,
+  keyProps,
+  valueProps,
+  register,
+  unregister
+}) {
   const { label: keyLabel, ...restKeyProps } = keyProps;
   const { label: valueLabel, ...restValueProps } = valueProps;
-  const keyName = `${name}.key`;
-  const valueName = `${name}.value`;
   const keyId = `${id}.key`;
   const valueId = `${id}.value`;
+  const keyName = `${name}.key`;
+  const valueName = `${name}.value`;
+
+  useEffect(() => {
+    return () => {
+      unregister(keyName);
+      unregister(valueName);
+  }, []);
 
   return (
     <fieldset>
       <legend>{label}</legend>
       <div className="form-group">
         <label htmlFor={keyId}>{keyLabel}</label>
-        <input id={keyId} type="text" name={`${name}.key`} ref={register} />
+        <input id={keyId} type="text" name={keyName} ref={register} {...restKeyProps} />
       </div>
       <div className="form-group">
         <label htmlFor="email">{valueLabel}</label>
-        <input type="text" name={`${name}.value`} ref={register} />
+        <input
+          id={valueId}
+          type="text"
+          name={valueName}
+          ref={register}
+          {...restValueProps}
+        />
       </div>
     </fieldset>
   );
 }
 ```
 
+In the widget, we use native elements again, passing react-hook-form `register()` function. But we have to unregister them at widget unmount.
+
+```diff
+import React from "react";
+import useForm from "react-hook-form";
++import KeyValue from "./KeyValue.component";
+
+function App() {
+-  const { register, handleSubmit } = useForm();
++  const { register, unregister, handleSubmit } = useForm();
+
+  const onSubmit = data => {
+    console.log(data);
+  };
+
+  return (
+    <form onSubmit={onSubmit} noValidate>
+      <div className="form-group">
+        <label htmlFor="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          name="user.email"
+          defaultValue="aze@aze.com"
+          ref={register}
+        />
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="email">Password</label>
+        <input id="password" type="password" name="password" ref={register} />
+      </div>
+
++      <KeyValue
++        id="extra-field"
++        name="keyValue"
++        label="Extra field"
++        keyProps={{ label: 'Key' }}
++        valueProps={{ label: 'Private value', type: 'password' }}
++        register={register}
++        unregister={unregister}
++      />
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default App;
+```
+
+In the form, we use the component directly in jsx, passing the `register/unregister` functions.
+
 ### Wrap up
+
+| Lib             | Summary                                                                                                                                  | Jimmy's opinion                                            | Jean Michel's opinion | Eligible |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------- | --------------------- | -------- |
+| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | This solution is still needed for backend control via json |                       | ✅       |
+| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅ More control to the dev and able to tree shake          |                       | ✅       |
+| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅ More control to the dev and able to tree shake          |                       | ✅       |
 
 ## c. Scenario V1: simple validation
 
+### UIForm
+
+### Formik
+
+### React-hook-form
+
 ## d. Scenario V2: async validation
+
+### UIForm
+
+### Formik
+
+### React-hook-form
 
 ## e. Scenario V3: complex validation
 
 ## f. Scenario A1: conditional require
 
 ## g. Scenario A2: conditional rendering
+
+## h. Result
+
+|               | UIForms                                | Formik | React-hook-form |
+| ------------- | -------------------------------------- | ------ | --------------- |
+| Simple forms  | ✅                                     | ✅     | ✅              |
+| Custom widget | ❌ for FE only, ✅ for backend control | ✅     | ✅              |
+|               | ❌                                     | ❌     | ❌              |
 
 # 4. Json Schema to lib

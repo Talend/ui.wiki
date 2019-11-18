@@ -56,25 +56,27 @@ The goal is to compare the developer experience and the possibilities between th
 
 Basis
 
-| Scenario | Story                                                                                        |
-| -------- | -------------------------------------------------------------------------------------------- |
-| B1       | as a developer, I want to create a simple form with email and password, with submit function |
-| B2       | as a developer, I want to add a custom widget                                                |
+| Scenario | Story                                                                                        | Test                                |
+| -------- | -------------------------------------------------------------------------------------------- | ----------------------------------- |
+| B1       | as a developer, I want to create a simple form with email and password, with submit function | [Go](#a-scenario-b1-simple-form)    |
+| B2       | as a developer, I want to add a custom widget                                                | [Go](#b-scenario-b2-custom-widget)) |
 
 Validation
 
-| Scenario | Story                                                                          |
-| -------- | ------------------------------------------------------------------------------ |
-| V1       | as a developer, I want to validate the email pattern and password requirement  |
-| V2       | as a developer, I want to async validate the email, checking it’s availability |
-| V3       | as a developer, I want to do a complex validation, with values dependencies    |
+| Scenario | Story                                                                          | Test                                    |
+| -------- | ------------------------------------------------------------------------------ | --------------------------------------- |
+| V1       | as a developer, I want to validate the email pattern and password requirement  | [Go](#c-scenario-v1-simple-validation)  |
+| V2       | as a developer, I want to async validate the email, checking it’s availability | [Go](#d-scenario-v2-async-validation)   |
+| V3       | as a developer, I want to do a complex validation, with values dependencies    | [Go](#e-scenario-v3-complex-validation) |
 
 Advanced
 
-| Scenario | Story                                                                      |
-| -------- | -------------------------------------------------------------------------- |
-| A1       | as a developer, I want to set a field required depending on another value  |
-| A2       | as a developer, I want to show/hide a new field depending on another value |
+| Scenario | Story                                                                      | Test                                       |
+| -------- | -------------------------------------------------------------------------- | ------------------------------------------ |
+| A1       | as a developer, I want to set a field required depending on another value  | [Go](#f-scenario-a1-conditional-require)   |
+| A2       | as a developer, I want to show/hide a new field depending on another value | [Go](#g-scenario-a2-conditional-rendering) |
+
+[Wrap up](#h-result)
 
 # 3. Tests
 
@@ -231,11 +233,11 @@ React-hook-form uses native elements (form, input, ...), allowing to write class
 
 ### Wrap up
 
-| Lib             | Summary                                     | Eligible |
-| --------------- | ------------------------------------------- | -------- |
-| UIForm          | Almost no js code, simple json description. | ✅       |
-| Formik          | Components from the lib.                    | ✅       |
-| React-hook-form | Native elements to wire with hook.          | ✅       |
+| Lib             | Summary                                     | Eligible | Complexity |
+| --------------- | ------------------------------------------- | -------- | ---------- |
+| UIForm          | Almost no js code, simple json description. | ✅       | 😎         |
+| Formik          | Components from the lib.                    | ✅       | 😎         |
+| React-hook-form | Native elements to wire with hook.          | ✅       | 😎         |
 
 My opinion:
 
@@ -533,11 +535,11 @@ In the form, we use the component directly in jsx, passing the `register/unregis
 
 ### Wrap up
 
-| Lib             | Summary                                                                                                                                  | Eligible |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅       |
-| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅       |
-| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅       |
+| Lib             | Summary                                                                                                                                  | Eligible | Complexity |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
+| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅       | 😎         |
+| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅       | 😎         |
+| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅       | 😎         |
 
 My opinion
 
@@ -672,8 +674,9 @@ function ExampleForm() {
                 name="email"
 +                aria-describedby="email-errors"
 +                aria-invalid={errors['email']}
++                validate={validateEmail}
++                required
               />
-+              <Field id="email" type="email" name="email" validate={validateEmail} required />
 +              <ErrorMessage name="email" component="div" id="email-errors" />
             </div>
 
@@ -685,8 +688,9 @@ function ExampleForm() {
                 name="password"
 +                aria-describedby="password-errors"
 +                aria-invalid={errors['password']}
++                validate={validatePassword}
++                required
               />
-+              <Field id="password" type="password" name="password" validate={validatePassword} required />
 +              <ErrorMessage name="password" component="div" id="password-errors" />
             </div>
 
@@ -770,7 +774,7 @@ function App() {
 export default App;
 ```
 
-React-hook-form waits for validation
+React-hook-form waits for validation in the register function. It come
 
 Validation is done
 
@@ -779,21 +783,133 @@ Validation is done
 
 ### Wrap up
 
-| Lib             | Summary                                                                                         | Eligible |
-| --------------- | ----------------------------------------------------------------------------------------------- | -------- |
-| UIForm          | Configuration in json. If a use case is not covered, we can implement `props.customValidation`. | ✅       |
-| Formik          | We lust implement each validation in js, and set the functions on the fields.                   | ✅       |
-| React-hook-form | Native elements to wire with hook.                                                              | ✅       |
+| Lib             | Summary                                                                                                                            | Eligible | Complexity |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
+| UIForm          | Configuration in json with some natively supported cases. If a use case is not covered, we can implement `props.customValidation`. | ✅       | 😎         |
+| Formik          | We must implement each validation in js, and set the functions on the fields.                                                      | ✅       | 😐         |
+| React-hook-form | We must implement each validation, and pass them to `register()`, some cases such as required are natively supported.              | ✅       | 😐         |
 
 ## d. Scenario V2: async validation
 
 ### UIForm
 
+```diff
+{
+  "jsonSchema": {
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string"
+      }
+    }
+  },
+  "uiSchema": [
+    {
+      "key": "email",
+      "title": "Email",
++      "triggers": [{ "type": "validation" }]
+    }
+  ],
+  "properties": {}
+}
+```
+
+We add a trigger definition that will be passed to an `onTrigger()` function.
+
+```diff
+import { UIForm } from '@talend/react-forms/lib/UIForm';
+import data from './schema.json';
+
+function ExampleForm() {
+  const onSubmit = (event, data) => {
+    console.log(data);
+  };
+
++  const onTrigger = (event, { schema, value, trigger }) => {
++    if(trigger.type === 'validation' && schema.key === 'email') {
++      return asyncValidation(schema, value)
++        .then(() => ({
++          errors(oldErrors) {
++            const newErrors = {...oldErrors};
++            delete newErrors[schema.key];
++            return newErrors;
++          })
++        )
++        .catch(error => ({
++          errors:(oldErrors)=> ({ ...oldErrors, [schema.key]: error }))
++        });
++    }
++  };
+
+  return (
+    <UIForm
+      data={data}
+      onSubmit={onSubmit}
++      onTrigger={onTrigger}
+    />
+  );
+}
+```
+
+Triggers allows to do async validation, returning an error modifier as a Promise result. There are some negative points to highlight
+
+- during the call, the form is not blocked, submission is possible
+- we have to implement the error add and removal from the UIForms errors
+- it makes third entry point for validation (json configuration, customValidation prop, trigger)
+
+The developer experience is quite painful.
+
 ### Formik
+
+```javascript
+function validateEmail(value) {
+  return asyncValidation(value).catch(error => ({ value: error.message }));
+}
+```
+
+```javascript
+<Field
+  id="email"
+  type="email"
+  name="email"
+  aria-describedby="email-errors"
+  aria-invalid={errors["email"]}
+  validate={validateEmail}
+  required
+/>
+```
+
+Formik uses the same validation prop as synchronous validation. But instead of returning the errors, you can return a promise, resolving possible errors.
 
 ### React-hook-form
 
+```javascript
+function validateEmail(value) {
+  return asyncValidation(value).catch(error => error.message);
+}
+```
+
+```javascript
+<input
+  id="email"
+  type="email"
+  name="email"
+  ref={register({ required: true, validate: validateEmail })}
+  aria-describedby="email-errors"
+  aria-invalid={errors["email"]}
+  required
+/>
+```
+
+Same comments as Formik, React-hook-form uses the same validation mecanism, but using promises.
+
 ### Wrap up
+
+| Lib             | Summary                                                          | Eligible | Complexity |
+| --------------- | ---------------------------------------------------------------- | -------- | ---------- |
+| UIForm          | Incomplete, workaround via trigger, but it hurt DX.              | ❌       | 😭         |
+| Formik          | Same validation mecanism as synchronous validation, via promise. | ✅       | 😎         |
+| React-hook-form | Same validation mecanism as synchronous validation, via promise. | ✅       | 😎         |
 
 ## e. Scenario V3: complex validation
 
@@ -832,6 +948,11 @@ Validation is done
 | Simple forms      | ✅                                            | ✅     | ✅              |
 | Custom widget     | ❌ for FE only, ✅ for backend control        | ✅     | ✅              |
 | Simple validation | ✅ (with the unique error message limitation) | ✅     | ✅              |
+| Async validation  | ❌                                            | ✅     | ✅              |
 |                   | ❌                                            | ❌     | ❌              |
 
 # 4. Json Schema to lib
+
+```
+
+```

@@ -56,10 +56,10 @@ The goal is to compare the developer experience and the possibilities between th
 
 Basis
 
-| Scenario | Story                                                                                        | Test                                |
-| -------- | -------------------------------------------------------------------------------------------- | ----------------------------------- |
-| B1       | as a developer, I want to create a simple form with email and password, with submit function | [Go](#a-scenario-b1-simple-form)    |
-| B2       | as a developer, I want to add a custom widget                                                | [Go](#b-scenario-b2-custom-widget)) |
+| Scenario | Story                                                                                        | Test                               |
+| -------- | -------------------------------------------------------------------------------------------- | ---------------------------------- |
+| B1       | as a developer, I want to create a simple form with email and password, with submit function | [Go](#a-scenario-b1-simple-form)   |
+| B2       | as a developer, I want to add a custom widget                                                | [Go](#b-scenario-b2-custom-widget) |
 
 Validation
 
@@ -242,6 +242,8 @@ React-hook-form uses native elements (form, input, ...), allowing to write class
 My opinion:
 
 - React-hook-form: ✅This is clearly an advantage to stay with native elements
+
+⬆️[Back to scenarios](#b-scenarios)
 
 ## b. Scenario B2: Custom widget
 
@@ -555,6 +557,8 @@ Let's try to add simple validations. By simple, we mean on single fields, with c
 - email is required and must have the right pattern
 - password is required
 
+⬆️[Back to scenarios](#b-scenarios)
+
 ### UIForm
 
 ```diff
@@ -789,6 +793,8 @@ Validation is done
 | Formik          | We must implement each validation in js, and set the functions on the fields.                                                      | ✅       | 😐         |
 | React-hook-form | We must implement each validation, and pass them to `register()`, some cases such as required are natively supported.              | ✅       | 😐         |
 
+⬆️[Back to scenarios](#b-scenarios)
+
 ## d. Scenario V2: async validation
 
 ### UIForm
@@ -907,19 +913,255 @@ Same comments as Formik, React-hook-form uses the same validation mecanism, but 
 
 | Lib             | Summary                                                          | Eligible | Complexity |
 | --------------- | ---------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Incomplete, workaround via trigger, but it hurt DX.              | ❌       | 😭         |
+| UIForm          | Incomplete, workaround via trigger, but it hurts DX.             | ❌       | 😭         |
 | Formik          | Same validation mecanism as synchronous validation, via promise. | ✅       | 😎         |
 | React-hook-form | Same validation mecanism as synchronous validation, via promise. | ✅       | 😎         |
 
+⬆️[Back to scenarios](#b-scenarios)
+
 ## e. Scenario V3: complex validation
+
+For now, we only did isolated field validation. Let's try to make a non-isolated one. In the example, we have a password field and an extra field that must not be the password value.
+
+![Simple validation](./images/poc/uiform-v3/scenario-V3.png)
+
+What is tricky here is that
+
+- you change the extra field value, it must check it against the password value
+- you change the password, it must update the extra field error
 
 ### UIForm
 
+We can use cannot use
+
+- json schema: no built-in validation of this type
+- custom validation: it has access to the whole values, but it can only act on an isolated field error. Changing the password value won't change the extra field error.
+
+What is left is the trigger.
+
+```diff
+{
+  "jsonSchema": {
+    "type": "object",
+    "properties": {
+      "email": {
+        "type": "string"
+      },
+      "password": {
+        "type": "string"
+      },
+      "extra": {
+        "type": "string"
+      }
+    }
+  },
+  "uiSchema": [
+    {
+      "key": "email",
+      "title": "Email",
+    },
+    {
+      "key": "password",
+      "title": "Password",
++      "triggers": [{ "type": "checkPwdAndExtraDiff" }]
+    },
+    {
+      "key": "extra",
+      "title": "Extra field",
++      "triggers": [{ "type": "checkPwdAndExtraDiff" }]
+    },
+  ],
+  "properties": {}
+}
+```
+
+```javascript
+import { UIForm } from '@talend/react-forms/lib/UIForm';
+import data from './schema.json';
+
+function ExampleForm() {
+  const onSubmit = (event, data) => {
+    console.log(data);
+  };
+
+  const onTrigger = (event, { schema, value, trigger, properties }) => {
+    if(trigger.type === 'checkPwdAndExtraDiff') {
+      const {email, extra} = properties;
+      if(email && extra && email === extra) {
+        return {
+          errors: (oldErrors) => {
+            const newErrors = {
+              ...oldErrors,
+              extra: 'It must not be your password'
+            };
+            return newErrors;
+          }
+        }
+      } else {
+        return {
+          errors: (oldErrors) => {
+            const newErrors = {...oldErrors};
+            delete newErrors.extra;
+            return newErrors;
+          })
+        }
+      }
+    }
+  };
+
+  return (
+    <UIForm
+      data={data}
+      onSubmit={onSubmit}
+      onTrigger={onTrigger}
+    />
+  );
+}
+```
+
+But there are some limitations again. If the extra field is required, and has the "required" error displayed, changing the password will remove this "required" error.
+
+We don't have any way to solve that today.
+
 ### Formik
+
+With formik we have 2 possible validations:
+
+- single field validation (function you pass on the Field component)
+- a form global validation (function you pass on the Form component)
+
+Both are triggered on submit and on each field validation.
+
+```javascript
+const validate = values => {
+  const errors = {};
+
+  const { email, extra } = properties;
+  if (email && extra && email === extra) {
+    errors.extra = "It must not be your password";
+  }
+
+  return errors;
+};
+```
+
+This validation function doesn't need to clean the previous error.
+
+```javascript
+function ExampleForm() {
+  return (
+    <Formik
+      initialValues={{ user: { email: "aze@aze.com" } }}
+      onSubmit={onSubmit}
+      validate={validate}
+    >
+      {args => {
+        /* ... */
+      }}
+    </Formik>
+  );
+}
+```
+
+The validations (global and from fields) are merged. So no conflict, when there is a global error, it takes priority, when fixed, we still have the field validation that will display.
 
 ### React-hook-form
 
+```javascript
+const { setError, getValues } = useForm();
+
+function isPwdValueEquals() {
+  const { password, extra } = getValues();
+  return mail && extra && email === extra;
+}
+
+function validatePassword(pwd) {
+  if (isPwdValueEquals()) {
+    // set the error
+    setError(
+      "extra", // field
+      "checkPwdValueDiff", // error id
+      "Must not be the same as password" // error message
+    );
+  } else {
+    // clean the errors
+    setError("extra", "checkPwdValueDiff", true);
+  }
+}
+
+function validateExtra(value) {
+  if (isPwdValueEquals()) {
+    return "Must not be the same as password";
+  }
+}
+```
+
+```javascript
+import React from "react";
+import useForm from "react-hook-form";
+
+function App() {
+  // ...
+
+  return (
+    <form onSubmit={onSubmit} noValidate>
+      {/* ... */}
+
+      <div className="form-group">
+        <label htmlFor="email">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          ref={register({ validate: validatePassword })}
+          aria-describedby="password-errors"
+          aria-invalid={errors["password"]}
+          required
+        />
+        <div id="password-errors">{errors["password"]}</div>
+      </div>
+
+      <div className="form-group">
+        <label htmlFor="extra">Extra field</label>
+        <input
+          id="extra"
+          type="text"
+          name="extra"
+          ref={register({
+            required: true,
+            validate: { checkPwdValueDiff: validateExtra } // attach the validation message to "checkPwdValueDiff" error id
+          })}
+          aria-describedby="extra-errors"
+          aria-invalid={errors["extra"]}
+          required
+        />
+        <div id="extra-errors">{errors["password"]}</div>
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default App;
+```
+
+React-hook-form allows to manage the case. But if we want to interact with a field error, from another field, we need to
+
+- double the validation (here from password and from extra)
+- clean the error (here clean extra error from password)
+
+There is no constrains in what validation can be done, but we need to synchronize multiple validations.
+
 ### Wrap up
+
+| Lib             | Summary                                                                                             | Eligible | Complexity |
+| --------------- | --------------------------------------------------------------------------------------------------- | -------- | ---------- |
+| UIForm          | Possible with the triggers, but some big limitations on not so complicated use cases.               | ❌       | 😭         |
+| Formik          | Single and global validation points, well managed/merged                                            | ✅       | 😎         |
+| React-hook-form | The hook provides the functions to get values and set errors, we are free to do complex validations | ✅       | 😐         |
+
+⬆️[Back to scenarios](#b-scenarios)
 
 ## f. Scenario A1: conditional require
 
@@ -931,6 +1173,8 @@ Same comments as Formik, React-hook-form uses the same validation mecanism, but 
 
 ### Wrap up
 
+⬆️[Back to scenarios](#b-scenarios)
+
 ## g. Scenario A2: conditional rendering
 
 ### UIForm
@@ -940,6 +1184,8 @@ Same comments as Formik, React-hook-form uses the same validation mecanism, but 
 ### React-hook-form
 
 ### Wrap up
+
+⬆️[Back to scenarios](#b-scenarios)
 
 ## h. Result
 

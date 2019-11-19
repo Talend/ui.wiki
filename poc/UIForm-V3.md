@@ -15,9 +15,17 @@ The result is that
 - Frontend developers struggle to create frontend-only forms, writing tons of json instead of components, without being able to fulfill complex cases
 - Backend developers struggle too, trying to implement complex validations with json and UIForm limited features.
 
-We need to open this implementation, to let frontend developers write their custom/complex use cases, and have a validation format flexible enough, that we can convert to the open implementation.
+We need to open this implementation, to let frontend developers write their custom/complex use cases code (component and javascript). For the backend developers, the json validation format flexible enough too express complex use cases.
 
-## b. Complex use cases examples
+## b. Implementation proposal
+
+The json schema is too deep in our current implementation, making it very hard to extract it. The plan would be to use an existing library to make forms in react, but this time, without json schema in mind.
+
+We would make widgets to fit the form library and to apply the Talend style. Developers could use the library and the common widgets to build frontend only forms.
+
+For backend controlled forms, we would write an extra layer on top of the library, converting the json/ui schema into javascript code to build the form, based on the library and the widgets. This layer `schema layer` won't interfere with the forms implementation itself, and we wil be able to modify the json format to fit our need.
+
+## c. Complex use cases examples
 
 (TODO)
 
@@ -41,6 +49,13 @@ A better and less costly solution would be to base the implementation on an exis
 | ---------------- | --------- | ------ | ------------ |
 | Formik           | 307k      | 12.6kB | 9            |
 | React-hook-forms | 30k       | 5.2kB  | 0            |
+
+### Performance
+
+|                  | Comment                                                                 |
+| ---------------- | ----------------------------------------------------------------------- |
+| Formik           | It produces a lot of rerenders. Everytime a field changes, it rerenders |
+| React-hook-forms | It optimises the renders, only when necessary                           |
 
 ### Formik
 

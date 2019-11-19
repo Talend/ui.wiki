@@ -73,8 +73,8 @@ Advanced
 
 | Scenario | Story                                                                      | Test                                       |
 | -------- | -------------------------------------------------------------------------- | ------------------------------------------ |
-| A1       | as a developer, I want to set a field required depending on another value  | [Go](#f-scenario-a1-conditional-require)   |
-| A2       | as a developer, I want to show/hide a new field depending on another value | [Go](#g-scenario-a2-conditional-rendering) |
+| A1       | as a developer, I want to show/hide a new field depending on another value | [Go](#f-scenario-a1-conditional-rendering) |
+| A2       | as a developer, I want to set a field required depending on another value  | [Go](#g-scenario-a2-conditional-require)   |
 
 [Wrap up](#h-result)
 
@@ -225,8 +225,6 @@ function App() {
     </form>
   );
 }
-
-export default App;
 ```
 
 React-hook-form uses native elements (form, input, ...), allowing to write classical html/jsx, but wiring elements to the form system via ref and functions from the hook.
@@ -529,8 +527,6 @@ function App() {
     </form>
   );
 }
-
-export default App;
 ```
 
 In the form, we use the component directly in jsx, passing the `register/unregister` functions.
@@ -774,8 +770,6 @@ function App() {
     </form>
   );
 }
-
-export default App;
 ```
 
 React-hook-form waits for validation in the register function. It come
@@ -923,7 +917,7 @@ Same comments as Formik, React-hook-form uses the same validation mecanism, but 
 
 For now, we only did isolated field validation. Let's try to make a non-isolated one. In the example, we have a password field and an extra field that must not be the password value.
 
-![Simple validation](./images/poc/uiform-v3/scenario-V3.png)
+![Complex validation](./images/poc/uiform-v3/scenario-V3.png)
 
 What is tricky here is that
 
@@ -1142,8 +1136,6 @@ function App() {
     </form>
   );
 }
-
-export default App;
 ```
 
 React-hook-form allows to manage the case. But if we want to interact with a field error, from another field, we need to
@@ -1163,7 +1155,7 @@ There is no constrains in what validation can be done, but we need to synchroniz
 
 ⬆️[Back to scenarios](#b-scenarios)
 
-## f. Scenario A1: conditional require
+## f. Scenario A1: conditional rendering
 
 ### UIForm
 
@@ -1175,27 +1167,119 @@ There is no constrains in what validation can be done, but we need to synchroniz
 
 ⬆️[Back to scenarios](#b-scenarios)
 
-## g. Scenario A2: conditional rendering
+## g. Scenario A2: conditional require
+
+![Conditional require](./images/poc/uiform-v3/scenario-A2.png)
+
+Let's try a case that requires to change the form structurally. We want to have a non-required input, that turns required when another field is true.
 
 ### UIForm
 
+There is no built-in way to change a field configuration. We need to change its schema. This complicates a lot the code
+
+- save the json/ui schema in a state management
+- get the json/ui schema from the state management to pass it to the UIForm component
+- on value change, if it's a condition to change a field, update the json/ui schema, and replace it in state manager
+
+It involves to have a lot heavier infrastructure.
+
+There is a workaround that is more used: conditional rendering. The idea is to condition parts of the form, and render them depending on values. In the not so complicated example, we would have 2 passwords ui configuration (one required, the other not), that are conditioned depending on the toggle value to display one or the other.
+But this results in a complicated json, with sometimes a lot of duplications.
+
 ### Formik
+
+```javascript
+<Formik onSubmit={onSubmit}>
+  {args => {
+    const { values } = args;
+
+    return (
+      <Form>
+        <div className="form-group">
+          <label htmlFor="email">Email</label>
+          <Field id="email" type="email" name="email" />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="private">Password</label>
+          <Field id="private" name="private" component={Toggle} />
+        </div>
+
+        <div className="form-group">
+          <label htmlFor="email">Password</label>
+          <Field
+            id="password"
+            type="password"
+            name="password"
+            required={values.private}
+          />
+        </div>
+
+        <button type="submit">Submit</button>
+      </Form>
+    );
+  }}
+</Formik>
+```
+
+Formik gives all the values, you can add a condition to the `required` props to pass to the input field.
 
 ### React-hook-form
 
+```javascript
+function App() {
+  const { register, handleSubmit, watch } = useForm();
+  const privateValue = watch("private");
+
+  return (
+    <form onSubmit={onSubmit} noValidate>
+      <div className="form-group">
+        <label htmlFor="email">Email</label>
+        <input id="email" type="email" name="email" ref={register} />
+      </div>
+
+      <Toggle id="private" name="private" />
+
+      <div className="form-group">
+        <label htmlFor="email">Password</label>
+        <input
+          id="password"
+          type="password"
+          name="password"
+          ref={register}
+          required={privateValue}
+        />
+      </div>
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+As Formik, we can simply add a condition on the required props. To get the value, we have to watch it.
+
 ### Wrap up
+
+| Lib             | Summary                                                                  | Eligible | Complexity |
+| --------------- | ------------------------------------------------------------------------ | -------- | ---------- |
+| UIForm          | Not possible, workaround via conditional rendering, but it becomes messy | ❌       | 😭         |
+| Formik          | Simply add a condition on required props                                 | ✅       | 😎         |
+| React-hook-form | Watch the value and simply add a condition on required props             | ✅       | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
 ## h. Result
 
-|                   | UIForms                                       | Formik | React-hook-form |
-| ----------------- | --------------------------------------------- | ------ | --------------- |
-| Simple forms      | ✅                                            | ✅     | ✅              |
-| Custom widget     | ❌ for FE only, ✅ for backend control        | ✅     | ✅              |
-| Simple validation | ✅ (with the unique error message limitation) | ✅     | ✅              |
-| Async validation  | ❌                                            | ✅     | ✅              |
-|                   | ❌                                            | ❌     | ❌              |
+|                       | UIForms                                       | Formik | React-hook-form |
+| --------------------- | --------------------------------------------- | ------ | --------------- |
+| Simple forms          | ✅                                            | ✅     | ✅              |
+| Custom widget         | ❌ for FE only, ✅ for backend control        | ✅     | ✅              |
+| Simple validation     | ✅ (with the unique error message limitation) | ✅     | ✅              |
+| Async validation      | ❌                                            | ✅     | ✅              |
+| Complex validation    | ❌                                            | ✅     | ✅              |
+| Conditional rendering |                                               |        |                 |
+| Conditional require   | ❌                                            | ✅     | ✅              |
 
 # 4. Json Schema to lib
 

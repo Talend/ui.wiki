@@ -1172,13 +1172,132 @@ There is no constrains in what validation can be done, but we need to synchroniz
 
 ## f. Scenario A1: conditional rendering
 
+![Conditional require](./images/poc/uiform-v3/scenario-A1.png)
+
 ### UIForm
+
+```json
+{
+  "jsonSchema": {
+    "type": "object",
+    "title": "Comment",
+    "properties": {
+      "email": {
+        "type": "string"
+      },
+      "private": {
+        "type": "boolean"
+      },
+      "password": {
+        "type": "string"
+      }
+    }
+  },
+  "uiSchema": [
+    {
+      "key": "email",
+      "title": "Email"
+    },
+    {
+      "key": "private",
+      "title": "Private",
+      "widget": "toggle"
+    },
+    {
+      "key": "password",
+      "title": "Password",
+      "type": "password",
+      "condition": {
+        "===": [{ "var": "private" }, true]
+      }
+    }
+  ],
+  "properties": {}
+}
+```
+
+Conditional rendering is a built-in feature in UUForm.
+
+The password ui schema has `condition` property. It uses [jsonLogic](`http://jsonlogic.com/`) to express conditions based on other values.
 
 ### Formik
 
+```javascript
+function ExampleForm() {
+  return (
+    <Formik>
+      {({ values }) => (
+        <Form>
+          <div className="form-group">
+            <label htmlFor="email">Email</label>
+            <Field id="email" type="email" name="user.email" />
+          </div>
+
+          <div className="form-group">
+            <Field id="private" type="cherckbox" name="private" />
+            <label htmlFor="private">Private</label>
+          </div>
+
+          {values.private && (
+            <div className="form-group">
+              <label htmlFor="email">Password</label>
+              <Field id="password" type="password" name="password" />
+            </div>
+          )}
+
+          <button type="submit" disabled={isSubmitting}>
+            Submit
+          </button>
+        </Form>
+      )}
+    </Formik>
+  );
+}
+```
+
+The forms values are available as parameters of the child function, and are update everytime there is a change. We just have to condition the rendering in jsx.
+
 ### React-hook-form
 
+```javascript
+function App() {
+  const { register, watch } = useForm();
+  const privateValue = watch("private");
+
+  return (
+    <form>
+      <div className="form-group">
+        <label htmlFor="email">Email</label>
+        <input id="email" type="email" name="email" ref={register} />
+      </div>
+
+      <div className="form-group">
+        <input id="private" type="checkbox" name="private" ref={register} />
+        <label htmlFor="private">Private</label>
+      </div>
+
+      {privateValue && (
+        <div className="form-group">
+          <label htmlFor="email">Password</label>
+          <input id="password" type="password" name="password" ref={register} />
+        </div>
+      )}
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+```
+
+React-hook-form optimises the renders. So on input value change, the form is not necessarily re-rendered. To make sure the checkbox value triggers a re-render, we have to `watch` it. And depending on the value, we add a condition password display in jsx.
+
 ### Wrap up
+
+| Lib             | Summary                      | Eligible | Complexity |
+| --------------- | ---------------------------- | -------- | ---------- |
+| UIForm          | Easy with jsonLogic syntax   | ✅       | 😎         |
+| Formik          | Easy, just an if             | ✅       | 😎         |
+| React-hook-form | Easy, just a watch and an if | ✅       | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 

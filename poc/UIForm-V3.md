@@ -248,9 +248,9 @@ React-hook-form uses native elements (form, input, ...), allowing to write class
 
 | Lib             | Summary                                     | Eligible | Complexity |
 | --------------- | ------------------------------------------- | -------- | ---------- |
-| UIForm          | Almost no js code, simple json description. | ✅       | 😎         |
-| Formik          | Components from the lib.                    | ✅       | 😎         |
-| React-hook-form | Native elements to wire with hook.          | ✅       | 😎         |
+| UIForm          | Almost no js code, simple json description. | ✅        | 😎         |
+| Formik          | Components from the lib.                    | ✅        | 😎         |
+| React-hook-form | Native elements to wire with hook.          | ✅        | 😎         |
 
 My opinion:
 
@@ -550,9 +550,9 @@ In the form, we use the component directly in jsx, passing the `register/unregis
 
 | Lib             | Summary                                                                                                                                  | Eligible | Complexity |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅       | 😎         |
-| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅       | 😎         |
-| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅       | 😎         |
+| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅        | 😎         |
+| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅        | 😎         |
+| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅        | 😎         |
 
 My opinion
 
@@ -798,9 +798,9 @@ Validation is done
 
 | Lib             | Summary                                                                                                                            | Eligible | Complexity |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Configuration in json with some natively supported cases. If a use case is not covered, we can implement `props.customValidation`. | ✅       | 😎         |
-| Formik          | We must implement each validation in js, and set the functions on the fields.                                                      | ✅       | 😐         |
-| React-hook-form | We must implement each validation, and pass them to `register()`, some cases such as required are natively supported.              | ✅       | 😐         |
+| UIForm          | Configuration in json with some natively supported cases. If a use case is not covered, we can implement `props.customValidation`. | ✅        | 😎         |
+| Formik          | We must implement each validation in js, and set the functions on the fields.                                                      | ✅        | 😐         |
+| React-hook-form | We must implement each validation, and pass them to `register()`, some cases such as required are natively supported.              | ✅        | 😐         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -922,9 +922,9 @@ Same comments as Formik, React-hook-form uses the same validation mecanism, but 
 
 | Lib             | Summary                                                          | Eligible | Complexity |
 | --------------- | ---------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Incomplete, workaround via trigger, but it hurts DX.             | ❌       | 😭         |
-| Formik          | Same validation mecanism as synchronous validation, via promise. | ✅       | 😎         |
-| React-hook-form | Same validation mecanism as synchronous validation, via promise. | ✅       | 😎         |
+| UIForm          | Incomplete, workaround via trigger, but it hurts DX.             | ❌        | 😭         |
+| Formik          | Same validation mecanism as synchronous validation, via promise. | ✅        | 😎         |
+| React-hook-form | Same validation mecanism as synchronous validation, via promise. | ✅        | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -1164,9 +1164,9 @@ There is no constrains in what validation can be done, but we need to synchroniz
 
 | Lib             | Summary                                                                                             | Eligible | Complexity |
 | --------------- | --------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Possible with the triggers, but some big limitations on not so complicated use cases.               | ❌       | 😭         |
-| Formik          | Single and global validation points, well managed/merged                                            | ✅       | 😎         |
-| React-hook-form | The hook provides the functions to get values and set errors, we are free to do complex validations | ✅       | 😐         |
+| UIForm          | Possible with the triggers, but some big limitations on not so complicated use cases.               | ❌        | 😭         |
+| Formik          | Single and global validation points, well managed/merged                                            | ✅        | 😎         |
+| React-hook-form | The hook provides the functions to get values and set errors, we are free to do complex validations | ✅        | 😐         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -1295,9 +1295,9 @@ React-hook-form optimises the renders. So on input value change, the form is not
 
 | Lib             | Summary                      | Eligible | Complexity |
 | --------------- | ---------------------------- | -------- | ---------- |
-| UIForm          | Easy with jsonLogic syntax   | ✅       | 😎         |
-| Formik          | Easy, just an if             | ✅       | 😎         |
-| React-hook-form | Easy, just a watch and an if | ✅       | 😎         |
+| UIForm          | Easy with jsonLogic syntax   | ✅        | 😎         |
+| Formik          | Easy, just an if             | ✅        | 😎         |
+| React-hook-form | Easy, just a watch and an if | ✅        | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -1397,23 +1397,38 @@ As Formik, we can simply add a condition on the required props. To get the value
 
 | Lib             | Summary                                                                  | Eligible | Complexity |
 | --------------- | ------------------------------------------------------------------------ | -------- | ---------- |
-| UIForm          | Not possible, workaround via conditional rendering, but it becomes messy | ❌       | 😭         |
-| Formik          | Simply add a condition on required props                                 | ✅       | 😎         |
-| React-hook-form | Watch the value and simply add a condition on required props             | ✅       | 😎         |
+| UIForm          | Not possible, workaround via conditional rendering, but it becomes messy | ❌        | 😭         |
+| Formik          | Simply add a condition on required props                                 | ✅        | 😎         |
+| React-hook-form | Watch the value and simply add a condition on required props             | ✅        | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
 ## h. Result
 
-|                       | UIForms                                       | Formik | React-hook-form |
-| --------------------- | --------------------------------------------- | ------ | --------------- |
-| Simple forms          | ✅                                            | ✅     | ✅              |
-| Custom widget         | ❌ for FE only, ✅ for backend control        | ✅     | ✅              |
-| Simple validation     | ✅ (with the unique error message limitation) | ✅     | ✅              |
-| Async validation      | ❌                                            | ✅     | ✅              |
-| Complex validation    | ❌                                            | ✅     | ✅              |
-| Conditional rendering |                                               |        |                 |
-| Conditional require   | ❌                                            | ✅     | ✅              |
+Possibility
+
+|                       | UIForms                                      | Formik | React-hook-form |
+| --------------------- | -------------------------------------------- | ------ | --------------- |
+| Simple forms          | ✅                                            | ✅      | ✅               |
+| Custom widget         | ❌ for FE only, ✅ for backend control         | ✅      | ✅               |
+| Simple validation     | ✅ (with the unique error message limitation) | ✅      | ✅               |
+| Async validation      | ❌                                            | ✅      | ✅               |
+| Complex validation    | ❌                                            | ✅      | ✅               |
+| Conditional rendering | ✅                                            | ✅      | ✅               |
+| Conditional require   | ❌                                            | ✅      | ✅               |
+
+
+Complexity
+
+|                       | UIForms | Formik | React-hook-form |
+| --------------------- | ------- | ------ | --------------- |
+| Simple forms          | 😎      | 😎     | 😎              |
+| Custom widget         | 😎      | 😎     | 😎              |
+| Simple validation     | 😎      | 😐     | 😐              |
+| Async validation      | 😭      | 😎     | 😎              |
+| Complex validation    | 😭      | 😎     | 😐              |
+| Conditional rendering | 😎      | 😎     | 😎              |
+| Conditional require   | 😭      | 😎     | 😎              |
 
 # 4. Json Schema to lib
 

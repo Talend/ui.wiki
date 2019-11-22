@@ -176,7 +176,9 @@ On a simple form, it stays simple. You have 3 parts:
 
 - json schema: defines the model
 - ui schema: defines the widgets
-- properties: defines the default values
+- properties: defines the initial values
+
+To do a nested structure, we describe it in the json schema. Then, in the ui schema, we refer to nested field via dot notation.
 
 ### Formik
 
@@ -243,7 +245,7 @@ function App() {
   };
 
   return (
-    <form onSubmit={onSubmit} noValidate>
+    <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <div className="form-group">
         <label htmlFor="email">Email</label>
         <input
@@ -266,7 +268,8 @@ function App() {
 }
 ```
 
-React-hook-form uses native elements (form, input, ...), allowing to write classical html/jsx, but wiring elements to the form system via ref and functions from the hook.
+React-hook-form uses native elements (form, input, ...), allowing to write classical html/jsx. To plug the elements to the form system we pass a function via ref.
+The default values are passed directly to the inputs, instead of a big object on root element like in Formik.
 
 ### Wrap up
 
@@ -275,10 +278,6 @@ React-hook-form uses native elements (form, input, ...), allowing to write class
 | UIForm          | Almost no js code, simple json description. | ✅       | 😎         |
 | Formik          | Components from the lib.                    | ✅       | 😎         |
 | React-hook-form | Native elements to wire with hook.          | ✅       | 😎         |
-
-My opinion:
-
-- React-hook-form: ✅This is clearly an advantage to stay with native elements
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -314,7 +313,7 @@ My opinion:
 +        }
 +      }
 +    }
-+  },
+  },
   "uiSchema": [
     {
       "key": "user.email",
@@ -373,9 +372,9 @@ function ExampleForm() {
 }
 ```
 
-UIForm comes with a set of widgets, loaded by default. This allows to not pass the widgets everytime, but makes the bundle heavier even if you don't use them.
+UIForm comes with a set of widgets, loaded by default. This allows to not pass the widgets everytime, but it makes the bundle heavier even if you don't use them.
 
-The widget configuration is still in the json schema. We have to know describe the widget value format, and describe the widget inputs, sometimes having heavy nestings in term of level and quantity.
+The widget configuration is still in the json/ui schema. We have to know the widget format, and describe the widget inputs. Sometimes we have a lot of nestings, and multi levels nestings, and it becomes hard to understand and maintain the code.
 
 ### Formik
 
@@ -384,19 +383,24 @@ import { Field } from "formik";
 
 function KeyValue({ field }, id, label, keyProps, valueProps) {
   const { name } = field;
+
   const { label: keyLabel, ...restKeyProps } = keyProps;
   const { label: valueLabel, ...restValueProps } = valueProps;
+
   const keyName = `${name}.key`;
   const valueName = `${name}.value`;
   const keyId = `${id}.key`;
   const valueId = `${id}.value`;
+
   return (
     <fieldset>
       <legend>{label}</legend>
+
       <div className="form-group">
         <label htmlFor={keyId}>{keyLabel}</label>
         <Field id={keyId} type="text" name={keyName} {...restKeyProps} />
       </div>
+
       <div className="form-group">
         <label htmlFor="email">{valueLabel}</label>
         <Field
@@ -486,6 +490,7 @@ function KeyValue({
 }) {
   const { label: keyLabel, ...restKeyProps } = keyProps;
   const { label: valueLabel, ...restValueProps } = valueProps;
+
   const keyId = `${id}.key`;
   const valueId = `${id}.value`;
   const keyName = `${name}.key`;
@@ -572,27 +577,22 @@ In the form, we use the component directly in jsx, passing the `register/unregis
 
 ### Wrap up
 
-| Lib             | Summary                                                                                                                                  | Eligible | Complexity |
-| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Pass widgets to the form to registry, it comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅       | 😎         |
-| Formik          | Import widget and use it as `Field`.                                                                                                     | ✅       | 😎         |
-| React-hook-form | Import widget and use it as jsx component. But need to manage unregister.                                                                | ✅       | 😎         |
+| Lib             | Summary                                                                                                                                             | Eligible | Complexity                                   |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------- | -------- | -------------------------------------------- |
+| UIForm          | Pass widgets as form props to register them. UIForm comes with a set of widgets which is good in term of usability, but bad in term of bundle size. | ✅       | 😎(simple structure), 😭 (complex structure) |
+| Formik          | Import widget and use it as `Field`.                                                                                                                | ✅       | 😎                                           |
+| React-hook-form | Import widget and use it as component. Wet need to manage unregister.                                                                               | ✅       | 😎                                           |
 
-My opinion
-
-- UIForm: This solution is still needed for backend control via json
-- other solutions: ✅ More control to the dev and able to tree shake
+⬆️[Back to scenarios](#b-scenarios)
 
 ## c. Scenario V1: simple validation
 
 ![Simple validation](./images/poc/uiform-v3/scenario-V1.png)
 
-Let's try to add simple validations. By simple, we mean on single fields, with common basic use cases.
+Let's try to add simple validations. By simple, we mean on single field, with common basic use cases.
 
 - email is required and must have the right pattern
 - password is required
-
-⬆️[Back to scenarios](#b-scenarios)
 
 ### UIForm
 
@@ -607,10 +607,10 @@ Let's try to add simple validations. By simple, we mean on single fields, with c
 +        "pattern": "^\\S+@\\S+$"
       },
       "password": {
-+        "type": "string"
+        "type": "string"
       }
     },
-    "required": ["email", "password"]
++    "required": ["email", "password"]
   },
   "uiSchema": [
     {
@@ -630,14 +630,13 @@ Let's try to add simple validations. By simple, we mean on single fields, with c
 
 Once again, UIForm comes with a bunch of default features.
 
-- to set a field a required, you just have to gather them in a `required` array.
+- to set a field as required, you just have to gather them in a `required` array.
 - to validate a pattern, you just have to pass the pattern in the json schema.
 
 There is still a limitation, as you can't pass a custom message for a specific validation. For the email, we customize the validation message, but it will display for the required AND the pattern errors.
 
 If you need to do simple custom validations (not covered by the json schema), you can pass a `customValidation` prop to UIForm
 
-````diff
 ```diff
 import { UIForm } from '@talend/react-forms/lib/UIForm';
 import data from './schema.json';
@@ -661,7 +660,7 @@ function ExampleForm() {
     />
   );
 }
-````
+```
 
 Validation is done
 
@@ -744,7 +743,7 @@ function ExampleForm() {
 }
 ```
 
-In Formik, you have to implement the validations functions, returning the error message. It has the advantage to give full control to the dev and we're going to see that it's a game changer in more complex validations.
+In Formik, you have to implement the validation functions, returning the error message. It has the advantage to give full control to the dev and we're going to see that it's a game changer in more complex validations.
 
 But we can imagine exposing a set of validation functions for common simple checks.
 
@@ -782,7 +781,7 @@ function App() {
           type="email"
           name="email"
 -          ref={register}
-+          ref={register({ required: true, validate: validateEmailPattern })}
++          ref={register({ required: "Email is required", validate: validateEmailPattern })}
 +          aria-describedby="email-errors"
 +          aria-invalid={errors['email']}
 +          required
@@ -811,7 +810,7 @@ function App() {
 }
 ```
 
-React-hook-form waits for validation in the register function. It come
+React-hook-form waits for validation in the register function. I comes with some default validation like required, and can be composed with custom validations.
 
 Validation is done
 
@@ -823,8 +822,8 @@ Validation is done
 | Lib             | Summary                                                                                                                            | Eligible | Complexity |
 | --------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------- | ---------- |
 | UIForm          | Configuration in json with some natively supported cases. If a use case is not covered, we can implement `props.customValidation`. | ✅       | 😎         |
-| Formik          | We must implement each validation in js, and set the functions on the fields.                                                      | ✅       | 😐         |
-| React-hook-form | We must implement each validation, and pass them to `register()`, some cases such as required are natively supported.              | ✅       | 😐         |
+| Formik          | We must implement each validation in js, and set the functions on the fields.                                                      | ✅       | 😎         |
+| React-hook-form | We must implement each validation, and pass them to `register()`, some cases such as required are natively supported.              | ✅       | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -853,7 +852,7 @@ Validation is done
 }
 ```
 
-We add a trigger definition that will be passed to an `onTrigger()` function.
+We add a trigger definition that will be passed as argument to an `onTrigger()` function.
 
 ```diff
 import { UIForm } from '@talend/react-forms/lib/UIForm';
@@ -920,6 +919,8 @@ function validateEmail(value) {
 
 Formik uses the same validation prop as synchronous validation. But instead of returning the errors, you can return a promise, resolving possible errors.
 
+Submit is suspended until the validation succeeds.
+
 ### React-hook-form
 
 ```javascript
@@ -941,6 +942,8 @@ function validateEmail(value) {
 ```
 
 Same comments as Formik, React-hook-form uses the same validation mecanism, but using promises.
+
+Submit is suspended until the validation succeeds.
 
 ### Wrap up
 
@@ -965,10 +968,10 @@ What is tricky here is that
 
 ### UIForm
 
-We can use cannot use
+We cannot use
 
 - json schema: no built-in validation of this type
-- custom validation: it has access to the whole values, but it can only act on an isolated field error. Changing the password value won't change the extra field error.
+- custom validation: it has access to the whole values, but it can only act on an isolated field error. Changing the password value won't update the extra field error.
 
 What is left is the trigger.
 
@@ -1188,7 +1191,7 @@ There is no constrains in what validation can be done, but we need to synchroniz
 
 | Lib             | Summary                                                                                             | Eligible | Complexity |
 | --------------- | --------------------------------------------------------------------------------------------------- | -------- | ---------- |
-| UIForm          | Possible with the triggers, but some big limitations on not so complicated use cases.               | ❌       | 😭         |
+| UIForm          | Possible with the triggers, but some big limitations for not so complicated use cases.              | ❌       | 😭         |
 | Formik          | Single and global validation points, well managed/merged                                            | ✅       | 😎         |
 | React-hook-form | The hook provides the functions to get values and set errors, we are free to do complex validations | ✅       | 😐         |
 
@@ -1447,7 +1450,7 @@ Complexity
 | --------------------- | ------- | ------ | --------------- |
 | Simple forms          | 😎      | 😎     | 😎              |
 | Custom widget         | 😎      | 😎     | 😎              |
-| Simple validation     | 😎      | 😐     | 😐              |
+| Simple validation     | 😎      | 😎     | 😎              |
 | Async validation      | 😭      | 😎     | 😎              |
 | Complex validation    | 😭      | 😎     | 😐              |
 | Conditional rendering | 😎      | 😎     | 😎              |

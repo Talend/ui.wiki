@@ -1199,7 +1199,7 @@ There is no constrains in what validation can be done, but we need to synchroniz
 
 ## f. Scenario A1: conditional rendering
 
-![Conditional require](./images/poc/uiform-v3/scenario-A1.png)
+![Conditional rendering](./images/poc/uiform-v3/scenario-A1.png)
 
 ### UIForm
 
@@ -1243,7 +1243,7 @@ There is no constrains in what validation can be done, but we need to synchroniz
 }
 ```
 
-Conditional rendering is a built-in feature in UUForm.
+Conditional rendering is a built-in feature in UIForm.
 
 The password ui schema has `condition` property. It uses [jsonLogic](`http://jsonlogic.com/`) to express conditions based on other values.
 
@@ -1257,11 +1257,11 @@ function ExampleForm() {
         <Form>
           <div className="form-group">
             <label htmlFor="email">Email</label>
-            <Field id="email" type="email" name="user.email" />
+            <Field id="email" type="email" name="email" />
           </div>
 
           <div className="form-group">
-            <Field id="private" type="cherckbox" name="private" />
+            <Field id="private" type="checkbox" name="private" />
             <label htmlFor="private">Private</label>
           </div>
 
@@ -1282,7 +1282,7 @@ function ExampleForm() {
 }
 ```
 
-The forms values are available as parameters of the child function, and are update everytime there is a change. We just have to condition the rendering in jsx.
+The forms values are available as parameters of the child function, and are updated everytime there is a change. We just have to add a condition on the component rendering in jsx.
 
 ### React-hook-form
 
@@ -1316,15 +1316,15 @@ function App() {
 }
 ```
 
-React-hook-form optimises the renders. So on input value change, the form is not necessarily re-rendered. To make sure the checkbox value triggers a re-render, we have to `watch` it. And depending on the value, we add a condition password display in jsx.
+React-hook-form optimises the renders. So on input value change, the form is not necessarily re-rendered. To make sure the checkbox value triggers a re-render, we have to `watch` it. And we display the password depending on its value, in jsx.
 
 ### Wrap up
 
-| Lib             | Summary                      | Eligible | Complexity |
-| --------------- | ---------------------------- | -------- | ---------- |
-| UIForm          | Easy with jsonLogic syntax   | ✅       | 😎         |
-| Formik          | Easy, just an if             | ✅       | 😎         |
-| React-hook-form | Easy, just a watch and an if | ✅       | 😎         |
+| Lib             | Summary                    | Eligible | Complexity |
+| --------------- | -------------------------- | -------- | ---------- |
+| UIForm          | Easy with jsonLogic syntax | ✅       | 😎         |
+| Formik          | Easy, just an if           | ✅       | 😎         |
+| React-hook-form | Easy, an if                | ✅       | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 
@@ -1354,8 +1354,14 @@ But this results in a complicated json, with sometimes a lot of duplications.
   {args => {
     const { values } = args;
 
+    function validate(values) {
+      if (values.private && !values.password) {
+        return { password: "Password is required" };
+      }
+    }
+
     return (
-      <Form>
+      <Form validate={validate}>
         <div className="form-group">
           <label htmlFor="email">Email</label>
           <Field id="email" type="email" name="email" />
@@ -1392,6 +1398,12 @@ function App() {
   const { register, handleSubmit, watch } = useForm();
   const privateValue = watch("private");
 
+  function validatePassword(password) {
+    if (privateValue && !password) {
+      return "Password is required";
+    }
+  }
+
   return (
     <form onSubmit={onSubmit} noValidate>
       <div className="form-group">
@@ -1407,7 +1419,7 @@ function App() {
           id="password"
           type="password"
           name="password"
-          ref={register}
+          ref={register({ validate: validatePassword })}
           required={privateValue}
         />
       </div>
@@ -1425,8 +1437,8 @@ As Formik, we can simply add a condition on the required props. To get the value
 | Lib             | Summary                                                                  | Eligible | Complexity |
 | --------------- | ------------------------------------------------------------------------ | -------- | ---------- |
 | UIForm          | Not possible, workaround via conditional rendering, but it becomes messy | ❌       | 😭         |
-| Formik          | Simply add a condition on required props                                 | ✅       | 😎         |
-| React-hook-form | Watch the value and simply add a condition on required props             | ✅       | 😎         |
+| Formik          | Simply add a condition on required props and implement validation        | ✅       | 😎         |
+| React-hook-form | Simply add a condition on required props and implement validation        | ✅       | 😎         |
 
 ⬆️[Back to scenarios](#b-scenarios)
 

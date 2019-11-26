@@ -1446,15 +1446,15 @@ As Formik, we can simply add a condition on the required props. To get the value
 
 Possibility
 
-|                       | UIForms                                       | Formik | React-hook-form |
-| --------------------- | --------------------------------------------- | ------ | --------------- |
-| Simple forms          | ✅                                            | ✅     | ✅              |
-| Custom widget         | ❌ for FE only, ✅ for backend control        | ✅     | ✅              |
-| Simple validation     | ✅ (with the unique error message limitation) | ✅     | ✅              |
-| Async validation      | ❌                                            | ✅     | ✅              |
-| Complex validation    | ❌                                            | ✅     | ✅              |
-| Conditional rendering | ✅                                            | ✅     | ✅              |
-| Conditional require   | ❌                                            | ✅     | ✅              |
+|                       | UIForms                                           | Formik | React-hook-form |
+| --------------------- | ------------------------------------------------- | ------ | --------------- |
+| Simple forms          | ✅                                                | ✅     | ✅              |
+| Custom widget         | ❌ for complex structure, ✅ for simple structure | ✅     | ✅              |
+| Simple validation     | ✅ (with the unique error message limitation)     | ✅     | ✅              |
+| Async validation      | ❌                                                | ✅     | ✅              |
+| Complex validation    | ❌                                                | ✅     | ✅              |
+| Conditional rendering | ✅                                                | ✅     | ✅              |
+| Conditional require   | ❌                                                | ✅     | ✅              |
 
 Complexity
 

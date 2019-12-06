@@ -34,7 +34,7 @@ We need to install and build the code
 ### Run local 
 
 1. Open a terminal in VSCode ``CMD + Shift + ` ``
-2. To run the storybook: `npm run start-ds`. The guideline is now served on http://localhost:6006/ 
+2. To run the storybook: `npm run storybook`. The guideline is now served on http://localhost:6006/ 
 
 ### Create a new page
 

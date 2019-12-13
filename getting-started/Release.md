@@ -5,6 +5,8 @@ You must have the access right on NPM and be github administrator
 - jmfrancois
 - jsomsanith
 - sromain
+- sgangnant
+- vbocquet
 
 # Warning
 

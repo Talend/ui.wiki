@@ -7,6 +7,7 @@ This process must be done by one of the admins
 - sromain
 - sgangnant
 - vbocquet
+- gjouannic
 
 # How to
 

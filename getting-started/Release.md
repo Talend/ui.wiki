@@ -8,6 +8,7 @@ This process must be done by one of the admins
 - sgangnant
 - vbocquet
 - gjouannic
+- frassinier
 
 # How to
 

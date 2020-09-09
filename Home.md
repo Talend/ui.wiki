@@ -35,3 +35,4 @@ Welcome to the Talend UI wiki!
 ## Studies / PoC
 
 - [UIForm V3](https://github.com/Talend/ui/wiki/UIForm-V3)
+- [6.0.0 Preparing for breaking changes](https://github.com/Talend/ui/wiki/6.0.0---Preparing-for-breaking-changes)

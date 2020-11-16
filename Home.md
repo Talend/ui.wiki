@@ -16,6 +16,7 @@ Welcome to the Talend UI wiki!
 - [Migrate from 2.x to 3.x](https://github.com/Talend/ui/wiki/Migration-path-:-2.x-to-3.x)
 - [Migrate from 3.x to 4.x](https://github.com/Talend/ui/wiki/Migration-path:-3.x-to-4.x)
 - [Migrate from 4.x to 5.x](https://github.com/Talend/ui/wiki/Migration-path:-4.x-to-5.x)
+- [Migrate from 5.x to 6.x](https://github.com/Talend/ui/wiki/Migration-path:-5.x-to-6.x)
 
 ### Components
 

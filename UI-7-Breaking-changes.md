@@ -2,14 +2,19 @@ We want to prepare breaking changes for the next UI release.
 
 # Brain storming
 
+Yes all theses items need to be tested first using POC so we can prepare the future of our toolings
+
 ## infrastructure / tooling 
 
 * UI mono repo in `independant` mode (version / lifecycle)
 * ui-scripts support for storybook / remove storybook deps from ui
 * ui-scripts support dynamic import [#39](https://github.com/Talend/ui-scripts/pull/39)
 * sass lint track
-
+* remove es5 transpilation target only es6 browser
+* ui-scripts manage polyfills / remove all polyfills from components
 
 ## dependencies
 
 * redux major upgrade [#3027](https://github.com/Talend/ui/pull/3027)
+* ** note here all the dependencies that need attentions, dead, replacement, upgrade, etc ..
+* d3 bundling alignement in recharts (d3-scale is 3 should be 2 or upgrade all others d3-* package)

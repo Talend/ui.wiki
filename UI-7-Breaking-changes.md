@@ -47,14 +47,14 @@ So the new way is this one:
 
 ```diff
  import { mount } from 'enzyme';
-+import { Provider, mock } from '../src/mock';
++import { mock } from '../src';
  import { WaitForSettings } from '../src/settings';
 
                         const wrapper = mount(<WaitForSettings>Hello</WaitForSettings>, {
 -                               context: {
 -                                       ...
 -                               },
-+                               Provider.getEnzymeOptions(context),
++                               mock.Provider.getEnzymeOptions(context),
                         });
 ```
 

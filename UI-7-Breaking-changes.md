@@ -40,6 +40,21 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 
 # Redux major upgrade [#3027](https://github.com/Talend/ui/pull/3027)
 
+We have changed all the tests because we were used to do {context: store}
+which is the old way to inject context.
+
+So the new way is this one:
+
+```diff
+                        const wrapper = mount(<WaitForSettings>Hello</WaitForSettings>, {
+-                               context: {
+-                                       store: mock.store(state),
+-                               },
++                               wrappingComponent: Provider,
++                               wrappingComponentProps: { store: mock.store(state), },
+                        });
+```
+
 ## Redux-Saga
 
 https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0

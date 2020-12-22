@@ -29,6 +29,8 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * ** note here all the dependencies that need attentions, dead, replacement, upgrade, etc ...
 * d3 bundling alignement in recharts [recharts#2343](https://github.com/recharts/recharts/issues/2343)
 * popper.js to @popperjs
+* react
+* i18next/react-i18next
 
 ## Features
 

@@ -46,6 +46,10 @@ which is the old way to inject context.
 So the new way is this one:
 
 ```diff
+ import { mount } from 'enzyme';
++import { Provider } from 'react-redux';
+ import { WaitForSettings } from '../src/settings';
+
                         const wrapper = mount(<WaitForSettings>Hello</WaitForSettings>, {
 -                               context: {
 -                                       store: mock.store(state),

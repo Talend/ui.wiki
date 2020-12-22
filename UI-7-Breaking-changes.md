@@ -47,15 +47,14 @@ So the new way is this one:
 
 ```diff
  import { mount } from 'enzyme';
-+import { Provider } from 'react-redux';
++import { Provider, mock } from '../src/mock';
  import { WaitForSettings } from '../src/settings';
 
                         const wrapper = mount(<WaitForSettings>Hello</WaitForSettings>, {
 -                               context: {
--                                       store: mock.store(state),
+-                                       ...
 -                               },
-+                               wrappingComponent: Provider,
-+                               wrappingComponentProps: { store: mock.store(state), },
++                               Provider.getEnzymeOptions(context),
                         });
 ```
 

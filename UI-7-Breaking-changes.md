@@ -37,3 +37,16 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * Icons from Figma
 
 ***
+
+# Redux major upgrade [#3027](https://github.com/Talend/ui/pull/3027)
+
+## Redux-Saga
+
+https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0
+
+```
+-import { call, select } from 'redux-saga/effects';
+-import { delay } from 'redux-saga';
++import { delay, call, select } from 'redux-saga/effects';
+```
+

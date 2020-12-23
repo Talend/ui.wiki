@@ -66,5 +66,8 @@ https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0
 -import { call, select } from 'redux-saga/effects';
 -import { delay } from 'redux-saga';
 +import { delay, call, select } from 'redux-saga/effects';
+
+-yield call(delay, interval);
++yield delay(interval);
 ```
 

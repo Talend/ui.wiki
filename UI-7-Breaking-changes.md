@@ -62,7 +62,7 @@ So the new way is this one:
 
 https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0
 
-```
+```diff
 -import { call, select } from 'redux-saga/effects';
 -import { delay } from 'redux-saga';
 +import { delay, call, select } from 'redux-saga/effects';

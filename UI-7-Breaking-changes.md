@@ -28,7 +28,7 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * redux major upgrade [#3027](https://github.com/Talend/ui/pull/3027)
 * ** note here all the dependencies that need attentions, dead, replacement, upgrade, etc ...
 * d3 bundling alignement in recharts [recharts#2343](https://github.com/recharts/recharts/issues/2343)
-* popper.js to @popperjs
+* popper.js to @popperjs [#3157](https://github.com/Talend/ui/pull/3157) + rewrite using hook
 * react
 * i18next/react-i18next
 

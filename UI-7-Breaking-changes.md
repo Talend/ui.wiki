@@ -71,3 +71,14 @@ https://github.com/redux-saga/redux-saga/releases/tag/v1.0.0
 +yield delay(interval);
 ```
 
+# prepare a new pre release
+
+export UI_SCRIPT_VERSION=7.0.0-alpha.1
+git pull
+git checkout -b tmp/$UI_SCRIPT_VERSION
+git merge jmfrancois/chore/update-redux
+yarn
+git commit -am 'chore: prepare release'
+git push --set-upstream origin tmp/$UI_SCRIPT_VERSION
+lerna version $UI_SCRIPT_VERSION
+lerna publish from-package --yes --no-verify-access --dist-tag next

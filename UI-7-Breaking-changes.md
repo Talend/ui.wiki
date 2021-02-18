@@ -18,9 +18,9 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * ui-scripts support dynamic import [#39](https://github.com/Talend/ui-scripts/pull/39)
 * cdn 2.0: custom UMDs builds for library used
 * sass lint track
-* ---remove es5 transpilation target only es6 browser--- DONE
+* <strike>remove es5 transpilation target only es6 browser</strike> DONE
 * ui-scripts manage polyfills / remove all polyfills from components
-* ---Bundle sizing impacts on PR--- DONE
+* <strike>Bundle sizing impacts on PR</strike> DONE
 * Module federation from Webpack 5
 
 ## Dependencies

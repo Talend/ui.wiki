@@ -81,6 +81,6 @@ git merge jmfrancois/chore/update-redux
 yarn
 git commit -am 'chore: prepare release'
 git push --set-upstream origin tmp/$UI_SCRIPT_VERSION
-lerna version $UI_SCRIPT_VERSION
+lerna version --force-publish --no-git-tag-version --yes $UI_SCRIPT_VERSION
 lerna publish from-package --yes --no-verify-access --dist-tag next
 ```

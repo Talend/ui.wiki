@@ -18,9 +18,9 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * ui-scripts support dynamic import [#39](https://github.com/Talend/ui-scripts/pull/39)
 * cdn 2.0: custom UMDs builds for library used
 * sass lint track
-* remove es5 transpilation target only es6 browser
+* ---remove es5 transpilation target only es6 browser--- DONE
 * ui-scripts manage polyfills / remove all polyfills from components
-* Bundle sizing impacts on PR
+* ---Bundle sizing impacts on PR--- DONE
 * Module federation from Webpack 5
 
 ## Dependencies
@@ -29,7 +29,7 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * ** note here all the dependencies that need attentions, dead, replacement, upgrade, etc ...
 * d3 bundling alignement in recharts [recharts#2343](https://github.com/recharts/recharts/issues/2343)
 * popper.js to @popperjs [#3157](https://github.com/Talend/ui/pull/3157) + rewrite using hook
-* react
+* react 17
 * i18next/react-i18next
 
 ## Features

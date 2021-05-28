@@ -13,9 +13,9 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 ## infrastructure / tooling 
 
 * UI mono repo in `independant` mode (version / lifecycle)
-* Storybook 6.2
+* [Storybook 6.X](Storybook-6.x)
 * ui-scripts support for storybook / remove storybook deps from ui
-* ui-scripts support dynamic import [#39](https://github.com/Talend/ui-scripts/pull/39)
+* [Lazy load](Lazyload)
 * cdn 2.0: custom UMDs builds for library used
 * <strike>sass lint track</strike> DONE
 * <strike>remove es5 transpilation target only es6 browser</strike> DONE

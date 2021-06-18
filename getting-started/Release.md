@@ -1,14 +1,6 @@
 # Who can do a release:
 
-Anyone can using the CI. But if you need by hand please request to one of the admin:
-
-- jmfrancois
-- jsomsanith
-- sromain
-- sgangnant
-- vbocquet
-- gjouannic
-- frassinier
+**Anyone** can do a release by using the following procedure.
 
 # How to
 
@@ -58,3 +50,16 @@ After release, go to [Jenkins Doc > i18n-product](https://jenkins-doc.datapwn.co
 3. Click on `Build`
 4. Follow slack #localization-ui channel to see the translation progress
 5. When it's ready, run the jenkins job again with `action`: `Retrieve translated messages` to publish it
+
+# Have an issue ?
+
+Please contact one of the following frontend admin:
+
+- jmfrancois
+- jsomsanith
+- sromain
+- sgangnant
+- vbocquet
+- gjouannic
+- frassinier
+

@@ -1,15 +1,3 @@
-# Who can do a release:
-
-This process must be done by one of the admins
-
-- jmfrancois
-- jsomsanith
-- sromain
-- sgangnant
-- vbocquet
-- gjouannic
-- frassinier
-
 # How to
 
 The release process is done by a github action. The workflow is available [here](https://github.com/Talend/ui/blob/master/.github/workflows/release.yml). It has 3 steps

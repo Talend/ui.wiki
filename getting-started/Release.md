@@ -1,3 +1,15 @@
+# Who can do a release:
+
+Anyone can using the CI. But if you need by hand please request to one of the admin:
+
+- jmfrancois
+- jsomsanith
+- sromain
+- sgangnant
+- vbocquet
+- gjouannic
+- frassinier
+
 # How to
 
 The release process is done by a github action. The workflow is available [here](https://github.com/Talend/ui/blob/master/.github/workflows/release.yml). It has 3 steps

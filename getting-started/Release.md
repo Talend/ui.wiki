@@ -10,6 +10,8 @@ We use [Changeset](https://github.com/atlassian/changesets). The release process
 
 When ever you want you can review and merge this PR to trigger the release.
 
+To know more you can look at https://talend.box.com/s/ybpl03wqiikk38cjmgi4ib9iocapzjjx
+
 # Have an issue ?
 
 Please contact one of the following frontend admin:

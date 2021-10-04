@@ -22,6 +22,10 @@ Welcome to the Talend UI wiki!
 
 - [Migration from List to ListComposition](https://github.com/Talend/ui/wiki/Migration-guide:-List-to-ListComposition)
 
+### i18n
+
+- [Migration from unified i18n package to independant](https://github.com/Talend/ui/wiki/Migration-from-unified-i18n-package-to-independant)
+
 ## Coding style
 
 1. [HTML](https://github.com/Talend/ui/wiki/HTML-coding-style)

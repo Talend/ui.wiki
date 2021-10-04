@@ -19,3 +19,4 @@ Example:
 | components | tui-components |
 | containers | tui-containers |
 | forms | tui-forms |
+| datagrid | tui-datagrid |

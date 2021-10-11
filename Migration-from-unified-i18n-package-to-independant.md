@@ -13,7 +13,7 @@ Locales packages need to be updated, as we don't have 1 package for tui now, but
 
 ```
 > yarn remove @talend/locales-tui
-> yarn install @talend/locales-tui-components @talend/locales-tui-containers @talend/locales-tui-forms @talend/locales-tui-datagrid
+> yarn add @talend/locales-tui-components @talend/locales-tui-containers @talend/locales-tui-forms @talend/locales-tui-datagrid
 ```
 
 Feel free to remove the packages you don't need.

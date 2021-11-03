@@ -2,10 +2,12 @@
 
 This document describes the release life cycle.
 
+Talend/ui use [changeset](https://github.com/atlassian/changesets/) so release are on demand. You must add changeset file using the `yarn changeset` command from the root of the repository and anwer questions. 
+
+
 ## Problem
 
-Talend/ui use changeset so release are on demand. 
-Projects PRs rely on a version, and to get a bugfix, they have to get all the new features commits with possible breaking changes.
+Projects rely on given version of dependencies, and to get a bugfix, they have to get all the new features commits with possible breaking changes in them if major release has been done.
 
 We still want to encourage the regular update. We use branches to contribute, here is how.
 
@@ -15,10 +17,11 @@ We still want to encourage the regular update. We use branches to contribute, he
 
 Pre-releases are not possible due to CDN infrastructure and tooling. But you can ask for an upload of a PR on the dev CDN to test your PR in an existing project, thanks to sessionStorage with the CDN inject.js script.
 
+Release are done when people approve the release PR.
+
 ## maintenance/*
 
 Process under discussion
-
 
 ## Major / Breaking changes
 

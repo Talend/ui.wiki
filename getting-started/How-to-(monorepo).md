@@ -1,6 +1,4 @@
-# How to lerna
-
-First please take the time to read the doc of [lerna](https://lernajs.io)
+We use yarn 1 with workspaces.
 
 ## How to install
 
@@ -11,11 +9,7 @@ yarn
 ## How to execute an npm run command in a package
 
 ```shell
-lerna run --scope=components COMMAND
+yarn workspace @talend/react-components run NPM_SCRIPT
 ```
 
-or using yarn
-
-```shell
-lerna exec --scope=components yarn run COMMAND
-```
+We have also create a script to have a better support of exit code.

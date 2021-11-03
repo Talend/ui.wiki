@@ -23,7 +23,7 @@ Create a pull request from your branch to master.
 
 ## 2. CI
 
-The CI is run on each PR, using travisCI. It performs some cool operations : 
+The CI is run on each PR, using github action. It performs some cool operations : 
 
 ### Compilation and test run
 
@@ -41,25 +41,12 @@ Those changes will be pushed on PR the branch with the message `test(ci): pretti
 
 ### Linter
 
-The sasslint and eslint linters results will be pushed in your PR (`/packages/<package-name>/output/`). The PR diff will then highlight the lint errors you introduced or fixed. New errors must be fixed, and may cause reviewers to block the merge.
-
-To ensure that this step passes without any new errors you should either configure your IDE to help you during developement (using the .eslintrc in the project), or run the lint on your machine.
+The stylelint and eslint linters results will be added as annotation in your PR. New errors must be fixed, and may cause reviewers to block the merge.
 
 From the package you want to lint (ex: /package/components/)
 ```
 yarn run lint:es
 yarn run lint:style
-```
-
-### Screenshots
-
-To ensure non visual regression, screenshots are taken on the theme (/package/theme/) showroom. They are pushed in your PR, so the github diff will show the differences. A visual regression can cause a reviewer to block your PR.
-
-![Image compare](./images/image-compare.png)
-
-You can serve this showroom on your machine. From /package/theme
-```
-yarn start
 ```
 
 ### PR static website

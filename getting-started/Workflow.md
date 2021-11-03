@@ -22,7 +22,7 @@ Process under discussion
 
 ## Major / Breaking changes
 
-Breaking changes are prepared and thanks to talend-scripts publish:local we can test them before merge them.
+Breaking changes are prepared and thanks to `talend-scripts publish:local` script we can test them before merge.
 The main idea here is to ensure the breaking change is not commited too soon.
 
 We are tring to avoid breaking changes and be sure they have been enough tested and discussed before pushed.

@@ -4,34 +4,25 @@ This document describes the release life cycle.
 
 ## Problem
 
-We release Talend/ui very often. Sometimes every day, on demand.  
-Projects PRs rely on a version, and to get a bugfix, they have to get all the new features commits with possible breaking changes (since we are not following semver until 1.0).  
+Talend/ui use changeset so release are on demand. 
+Projects PRs rely on a version, and to get a bugfix, they have to get all the new features commits with possible breaking changes.
 
-We still want to encourage the regular update, so we now have a pace of 1 release/week, with a maintenance window for the last release.  
-We use branches to contribute, here is how.
+We still want to encourage the regular update. We use branches to contribute, here is how.
 
-## Master
+## master
 
-Master branch is in an unstable state.  
-It's a protected branch, you must create a PR to merge into it.
+`master` branch is in an unstable state.  It's a protected branch, you must create a PR to merge into it.
 
-Pre-releases are done on demand and once a week (monday), a release is done.
+Pre-releases are not possible due to CDN infrastructure and tooling. But you can ask for an upload of a PR on the dev CDN to test your PR in an existing project, thanks to sessionStorage with the CDN inject.js script.
 
-## Maintenance
+## maintenance/*
 
-Once the master branch is released, it is merged into maintenance branch. But during the `master` unstable week, the `maintenance` branch stay stable.  
-Every bugfixes must be merged into `master`, then cherry-picked on `maintenance` branch once merged.
+Process under discussion
 
-Bugfix releases are done on demand.
 
-## Major / Breaking change aka `next`
+## Major / Breaking changes
 
-We want to plan breaking changes.
-So we will do major release on sep / dec / feb / may.
-Once a major release is done, the previous major is kept as it is. Maintenance will be done on demand.
+Breaking changes are prepared and thanks to talend-scripts publish:local we can test them before merge them.
+The main idea here is to ensure the breaking change is not commited too soon.
 
-You can follow the backlog on jira: https://jira.talendforge.org/secure/RapidBoard.jspa?projectKey=TUI&rapidView=345&view=planning
-
-On master you can add deprecation warning but you must keep compatibility with the previous API in the current major release.
-
-The `next` branch will be use to commit the major and breaking changes commits.
+We are tring to avoid breaking changes and be sure they have been enough tested and discussed before pushed.

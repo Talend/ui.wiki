@@ -1,3 +1,8 @@
+⚠️  THE CONTENT OF THIS PAGE IS DEPRECATED ⚠️ Now projects must follow upgrade policy
+
+
+**DEPRECATED CONTENT KEPT FOR HISTORY**
+
 Our stack must run on top of a set of dependencies.
 To ensure every dependencies are at the same version we have created a script called version.js at the root of this package. Feature introduced by https://github.com/Talend/ui/pull/482/
 In the futur we may create a CLI with this script.

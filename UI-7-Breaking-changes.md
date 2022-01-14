@@ -16,7 +16,7 @@ Yes all theses items need to be tested first using POC so we can prepare the fut
 * [Storybook 6.X](Storybook-6.x)
 * ui-scripts support for storybook / remove storybook deps from ui
 * [Code splitting](Code-splitting)
-* cdn 2.0: custom UMDs builds for library used
+* cdn 2.0: custom UMDs builds for library used (WILL NOT BE DONE AFTER SURVEY)
 * <strike>sass lint track</strike> DONE
 * <strike>remove es5 transpilation target only es6 browser</strike> DONE
 * ui-scripts manage polyfills / remove all polyfills from components

@@ -6,10 +6,6 @@ We want to prepare breaking changes for the next UI release.
 
 ***
 
-# Brain storming
-
-Yes all theses items need to be tested first using POC so we can prepare the future of our tooling.
-
 ## infrastructure / tooling 
 
 * UI mono repo in `independant` mode (version / lifecycle)

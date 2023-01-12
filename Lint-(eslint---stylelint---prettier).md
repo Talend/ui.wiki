@@ -21,6 +21,7 @@ Using lint-staged lib we have setup eslint and prettier to be called. But we hav
 
 To make it happens we need to filter files in it to match configuration of each packages. If you lint a file not supported by the configuration it will create an error so the commit will not be possible without the `--no-verify` option. To make it happens again we need ensure all packages follow the same rule (src folder ?) so we can exclude all the configuration files.
 
+
 ## Conclusion
 
-Best effort: We may not lint every files as it consume a lot of time and memory but we do our best to keep our code base standard.
+Best effort: We may not lint every files as it consume a lot of time and memory and it creates complexity (ts/ejs/cjs) but we do our best to keep our code base standard.

@@ -10,17 +10,17 @@ Also RTL is based on jsdom so there is limitations, we will try to list them.
 
 ## Snapshot
 
-Snapshot are nice to keep a trace of the render. Just do one per component seems enough. This is usefull to see impact when a DOM is changed for example after upgrading a library to see if the dom has changed.
+Snapshot are nice to keep a trace of the render. Just do it once per component seems enough. This is usefull to see impact when a DOM is changed for example after upgrading a library.
 
 Avoid doing 10 snapshots has they do not fit any tests except `it('should render', () => {`
 
 ## mock dependencies
 
-As component is about responsabilities it is ok to mock underlying components or dependencies. This is not considered as a code smell [ref](https://medium.com/javascript-scene/mocking-is-a-code-smell-944a70c90a6a)
+Component is about limitation of the responsabilities, so it is ok to mock underlying components or dependencies. This is not considered as a code smell [ref](https://medium.com/javascript-scene/mocking-is-a-code-smell-944a70c90a6a) as mentionned in this article, in the context of composition.
 
 The goal of mock can be:
-* make it easier to test the component
-* gather information of state of the current component you test
+* make it easier to test the current component
+* get the internal state of the component you test
 
 First tips is to use `dataset.props`:
 
@@ -51,4 +51,24 @@ jest.mock('../../views/DateTimeView', () =>
 	)),
 );
 ```
+
+We should avoid mock far away dependency, for example if `A` depends on `B` depends on `C` and you tests `A` avoid to mock `C` and prefer to mock `B`.
+
+# Limitations
+
+As we use jsdom it means it is not a real browser, so no graphical representation, only part of the DOM.
+
+* scroll or wheel event are not supported
+* getBoundingClientRect does not exists
+
+If you fall into this case you have the following choices
+
+* try to add the missing function on DOM
+* use a real browser (slower tests)
+
+
+```javascript
+window.HTMLElement.prototype.getBoundingClientRect = () => ({ width: 42 });
+```
+
 

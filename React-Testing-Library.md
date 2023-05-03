@@ -37,3 +37,20 @@ jest.mock('../../pickers/CalendarPicker', () => {
 		});
 ```
 
+This one is the only one possible if there is no spread by the current parent component.
+But if the one you mock receive a {...props} you can also use this `getProps` approach
+
+
+```javascript
+mock or children
+		<div data-testid="DateTimeConsumerDiv">
+			<button type="button" onClick={() => props.getProps(props)} data-testid="getProps">
+				getProps
+			</button>
+		</div>
+// when
+			const props = getProps.mock.calls[0][0];
+			expect(props.date).toStrictEqual(expectedDate);
+			expect(props.time).toStrictEqual(expectedTime);
+
+```

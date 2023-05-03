@@ -71,4 +71,15 @@ If you fall into this case you have the following choices
 window.HTMLElement.prototype.getBoundingClientRect = () => ({ width: 42 });
 ```
 
+## Migration guide
+
+wrapper.setProps => rerender
+
+```diff
+- const wrapper = mount(
++ const { rerender} = render(
+//...
+- wrapper.setProps({
++ rerender( // same react but now with this new props
+```
 

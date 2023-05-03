@@ -22,6 +22,8 @@ The goal of mock can be:
 * make it easier to test the component
 * gather information of state of the current component you test
 
+First tips is to use `dataset.props`:
+
 ```javascript
 jest.mock('../../pickers/CalendarPicker', () => {
 	return props => <div data-testid="CalendarPicker" data-props={JSON.stringify(props)} />;
@@ -37,20 +39,16 @@ jest.mock('../../pickers/CalendarPicker', () => {
 		});
 ```
 
-This one is the only one possible if there is no spread by the current parent component.
-But if the one you mock receive a {...props} you can also use this `getProps` approach
-
+The drawback is you don't have access to function but this is often OK as function are most of the time event handler.
+You can add buttons to manage event handler out of the scope of your current component. But this is usefull only if the current component create this handler. if it is only a pass through it doesn't make sens to unittest it.
 
 ```javascript
-mock or children
-		<div data-testid="DateTimeConsumerDiv">
-			<button type="button" onClick={() => props.getProps(props)} data-testid="getProps">
-				getProps
-			</button>
+jest.mock('../../views/DateTimeView', () =>
+	jest.fn(props => (
+		<div data-testid="DateTimeView" data-props={JSON.stringify(props)}>
+			<button onClick={() => props.onTitleClick()}>Select MonthYearView</button>
 		</div>
-// when
-			const props = getProps.mock.calls[0][0];
-			expect(props.date).toStrictEqual(expectedDate);
-			expect(props.time).toStrictEqual(expectedTime);
-
+	)),
+);
 ```
+

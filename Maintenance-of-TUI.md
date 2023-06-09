@@ -19,6 +19,10 @@ As most of it are either not maintained or dead we now wants our opensource comp
 * [ ] Add accessibility check (jest-axe)
 
 
+# Typescript everywhere
+
+* [ ] Rewrite our code usign TS file per file
+
 # Tooling
 
 Our code base is aligned to be used with any kind of tools, but we keep our current tools to be easy to use and maintain.

@@ -35,6 +35,8 @@ As we build more and more components with our own stylings, tokens and design sy
 #### 1. We need to remove all usage of bootstrap in our own apps, either components or scss styles
 There might be some edge cases where it's painful to remove part of an app that is using UI/UI-EE packages that still use bootstrap. 
 Also imports to those packages may still be needed for everything to work well before we can totally remove them.
+- Remove variables ( see https://github.com/Talend/ui/blob/master/packages/theme/src/theme/_variables.scss )
+- Remove classes like **form-control / form-group / control-label** when possible but it's hard to track all of them
 
 #### 2. We want `react-forms` package to not depend on bootstrap anymore
 As described before, there is some part of an app that still rely on bootstrap classes and styles because of `react-form` package that uses bootstrap form components from `react-components`. This is a lot of effort to migrate all ui-form definitions to use components from design system so here is what need to be done 

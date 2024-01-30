@@ -16,6 +16,10 @@ As we build more and more components with our own stylings, tokens and design sy
   - [x] react-forms
   - [x] react-faceted-search
   - [ ] react-components
+    - [ ] remove dialog 
+    - [ ] remove tabs
+    - [ ] remove overlay
+    - [ ] remove buttons
   - [ ] ui-ee sharing
   - [ ] ui-ee datagrid
 - [ ] Remove `@talend/bootstrap-theme` from all packages on UI and UI-EE
@@ -23,10 +27,6 @@ As we build more and more components with our own stylings, tokens and design sy
   - [x] react-faceted-search
   - [ ] react-forms
   - [ ] react-components
-    - [ ] remove dialog 
-    - [ ] remove tabs
-    - [ ] remove overlay
-    - [ ] remove buttons
   - [ ] ui-ee
   - [ ] remove it globally from repository, webpack build and storybooks
 

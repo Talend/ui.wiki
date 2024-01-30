@@ -26,6 +26,11 @@ Welcome to the Talend UI wiki!
 
 - [Migration from unified i18n package to independant](https://github.com/Talend/ui/wiki/Migration-from-unified-i18n-package-to-independant)
 
+
+### Bootstrap
+
+- [Remove dependencies on Bootstrap](https://github.com/Talend/ui/wiki/Remove-Bootstrap-dependencies)
+
 ## Coding style
 
 1. [HTML](https://github.com/Talend/ui/wiki/HTML-coding-style)

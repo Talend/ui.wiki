@@ -22,6 +22,7 @@ As we build more and more components with our own stylings, tokens and design sy
     - [ ] remove buttons
   - [ ] ui-ee sharing
   - [ ] ui-ee datagrid
+  - [ ] remove it globally from repository and all packages
 - [ ] Remove `@talend/bootstrap-theme` from all packages on UI and UI-EE
   - [x] react-containers
   - [x] react-faceted-search

@@ -26,7 +26,7 @@ As we build more and more components with our own stylings, tokens and design sy
 - [ ] Remove `@talend/bootstrap-theme` from all packages on UI and UI-EE
   - [x] react-containers
   - [x] react-faceted-search
-  - [ ] react-forms
+  - [x] react-forms
   - [ ] react-components
   - [ ] ui-ee
   - [ ] remove it globally from repository, webpack build and storybooks
@@ -38,14 +38,7 @@ Also imports to those packages may still be needed for everything to work well b
 - Remove variables ( see https://github.com/Talend/ui/blob/master/packages/theme/src/theme/_variables.scss )
 - Remove classes like **form-control / form-group / control-label** when possible but it's hard to track all of them
 
-#### 2. We want `react-forms` package to not depend on bootstrap anymore
-As described before, there is some part of an app that still rely on bootstrap classes and styles because of `react-form` package that uses bootstrap form components from `react-components`. This is a lot of effort to migrate all ui-form definitions to use components from design system so here is what need to be done 
-- Audit what is really used in `react-form` package and remove extra stuff
-- Attach design system form when possible instead of form from react components
-- Adapt styling (class and variable) to not use anything from `@talend/bootstrap-theme`
-- Impact changes in child apps to get rid of remaining bootstrap styles on forms
-
-#### 3. Remove usage of bootstrap in `react-components` package and remove duplicates with the design system
+#### 2. Remove usage of bootstrap in `react-components` package and remove duplicates with the design system
 Some components are heavily using react bootstrap components to work like tabs or modal and now can be replaced with duplicates from design system
 - **Popover** : used by **OverlayTrigger** in `react-components` and should be removed to use **Tooltip** from design system
 - **Nav, NavItem, Tab** : used in **TabBar** component from `react-components` and should be removed to use design system **Tab**

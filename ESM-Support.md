@@ -22,7 +22,7 @@ Be sure that the path is well targeting the `node_modules` folder
     implementation: require.resolve("sass"),
     sassOptions: {
       sourceMap: true,
-+      includePaths: [require("path").resolve(__dirname, "../node_modules")],
++     includePaths: [require("path").resolve(__dirname, "../node_modules")],
     },
   },
 },

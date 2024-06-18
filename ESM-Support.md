@@ -14,7 +14,7 @@ To resolve that, remove the `~`
 in sass loader, there could be some need to add `includePaths` to include node_modules as the prefix is not there anymore in the sass import.
 Be sure that the path is well targeting the `node_modules` folder
 
-`
+```
 {
   loader: require.resolve("sass-loader"),
   options: {
@@ -26,4 +26,4 @@ Be sure that the path is well targeting the `node_modules` folder
     },
   },
 },
-`
+```

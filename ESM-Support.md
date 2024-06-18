@@ -8,3 +8,22 @@ Can't find stylesheet to import.
   │ ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 ```
 To resolve that, remove the `~`
+
+## Storybook "homemage" configuration
+
+in sass loader, there could be some need to add `includePaths` to include node_modules as the prefix is not there anymore in the sass import.
+Be sure that the path is well targeting the `node_modules` folder
+
+`
+{
+  loader: require.resolve("sass-loader"),
+  options: {
+    // Want to add more Sass options? Read more here: https://webpack.js.org/loaders/sass-loader/#options
+    implementation: require.resolve("sass"),
+    sassOptions: {
+      sourceMap: true,
+      includePaths: [require("path").resolve(__dirname, "../node_modules")],
+    },
+  },
+},
+`

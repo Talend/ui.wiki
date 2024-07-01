@@ -27,3 +27,16 @@ Be sure that the path is well targeting the `node_modules` folder
   },
 },
 ```
+
+## Custom webpack config
+In case you don't use the common config for webpack, you will maybe need to add fallback config for things like `path` or `url`
+
+```
+resolve: {
+	...
+	fallback: {
+		url: false,
+		path: false,
+	},
+},
+```

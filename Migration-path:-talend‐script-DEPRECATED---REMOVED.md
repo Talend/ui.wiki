@@ -41,4 +41,8 @@ export default config;
     "lint:css": "stylelint --formatter json -o stylelint-report.json \"**/*.css\""
   }
 }
+```
 
+## Conclusion
+
+If you need more details you can look at the corresponding PR in talend/ui.

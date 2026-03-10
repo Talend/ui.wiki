@@ -77,3 +77,4 @@ cmf.bootstrap({
 cmf.bootstrap({
     settingsURL: '/settings.json'
 });
+

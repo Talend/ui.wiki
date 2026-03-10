@@ -1,27 +1,3 @@
-## v2.0.0
-
-We planned to merge the following PR with breaking changes:
-
-* PR: [feat(TUI-298): update headings font size](https://github.com/Talend/ui/pull/1851)
-* PR: [feat(CMF/TUI-305): omitCMFProps is the default now](https://github.com/Talend/ui/pull/1854)
-* PR: [chore(CMF/TUI-271): extract router as cmfModule](https://github.com/Talend/ui/pull/1842)
-
-how to pre release:
-
-* update all corresponding PRs with master
-* create a `tmp/ui-2-pre-release` branch from master
-* merge the following branch in it
-
-* `jmfrancois/chore/tui-271-router`
-* `jmfrancois/feat/cmf/omit-props-default-true`
-* `jmfrancois/feat/tui-298-heading-font-size`
-
-then at the root:
-
-* `yarn`
-* `npm run publish` (select major pre release)
-
-
 ## v0.210.0
 
 * Component: ObjectViewer
